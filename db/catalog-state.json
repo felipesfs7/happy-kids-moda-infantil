@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updatedAt": "2026-11-30T16:54:35.984Z",
+  "updatedAt": "2026-11-30T16:57:21.098Z",
   "soldOutIds": [],
   "productOverrides": {},
   "customProducts": [
@@ -20,7 +20,6 @@
       "ageLabel": "Tam. P ao G",
       "sizes": [
         "P",
-        "M",
         "G"
       ],
       "registeredSizes": [
