@@ -1,12 +1,52 @@
 {
   "version": 2,
-  "updatedAt": "2026-11-30T16:36:45.655Z",
+  "updatedAt": "2026-11-30T16:38:04.381Z",
   "soldOutIds": [
     "hk-custom-881125",
     "hk-custom-115450"
   ],
   "productOverrides": {},
   "customProducts": [
+    {
+      "id": "hk-custom-684380",
+      "sku": "CÓD. 93",
+      "name": "PIJAMA DE MALHA MODELLI",
+      "color": "LILÁS",
+      "price": 99.9,
+      "oldPrice": null,
+      "onSale": false,
+      "gender": "Feminino",
+      "category": "Pijamas",
+      "brand": "Alakazoo",
+      "season": "Verão",
+      "ageGroup": "4-a-10",
+      "ageLabel": "Tam. 10 ao 16",
+      "sizes": [
+        "10",
+        "12",
+        "14",
+        "16"
+      ],
+      "registeredSizes": [
+        "10",
+        "12",
+        "14",
+        "16"
+      ],
+      "badge": "Novo",
+      "featured": true,
+      "images": [
+        "https://raw.githubusercontent.com/felipesfs7/happy-kids-moda-infantil/main/assets/uploads/hk-1796056619543-573.jpg"
+      ],
+      "description": "Peça especial da coleção Happy Kids Moda Infantil, unindo conforto, liberdade de movimento e muito estilo.",
+      "fabric": "Tecido selecionado de toque macio e alta durabilidade.",
+      "washing": [
+        "Lavar com cores similares e sabão neutro",
+        "Não utilizar alvejantes com cloro",
+        "Secar à sombra"
+      ],
+      "createdAt": "2026-11-30"
+    },
     {
       "id": "hk-custom-605653",
       "sku": "CÓD. 93",
