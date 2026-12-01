@@ -55,6 +55,10 @@ const CloudDB = {
   unlockedToken: null,
   isSyncing: false,
   lastSyncedAt: null,
+  loadedFromAuthoritativeRemote: false,
+  hasPendingLocalChanges: false,
+  baseState: null,
+  writeQueue: Promise.resolve(),
   state: {
     version: 2,
     updatedAt: null,
@@ -113,7 +117,9 @@ const AppState = {
     filterBrand: "todos",
     filterStockStatus: "todos", // 'todos' | 'ativos' | 'vendidos'
     uploadedImageDataUrl: "",
-    uploadedBannerDataUrl: ""
+    uploadedBannerDataUrl: "",
+    pendingImageUploadPromise: null,
+    pendingBannerUploadPromise: null
   }
 };
 
@@ -183,17 +189,8 @@ function loadLocalCache() {
     if (cachedCloud) {
       const parsed = JSON.parse(cachedCloud);
       if (parsed && typeof parsed === "object") {
-        CloudDB.state = {
-          version: 2,
-          updatedAt: parsed.updatedAt || null,
-          soldOutIds: Array.isArray(parsed.soldOutIds) ? parsed.soldOutIds : [],
-          productOverrides: parsed.productOverrides || {},
-          customProducts: Array.isArray(parsed.customProducts) ? parsed.customProducts : [],
-          customCategories: Array.isArray(parsed.customCategories) ? parsed.customCategories.map(fixMojibake) : [],
-          customBrands: Array.isArray(parsed.customBrands) ? parsed.customBrands.map(fixMojibake) : [],
-          heroBanners: Array.isArray(parsed.heroBanners) ? parsed.heroBanners : null,
-          deletedIds: Array.isArray(parsed.deletedIds) ? parsed.deletedIds : []
-        };
+        CloudDB.state = normalizeCloudStateShape(parsed);
+        CloudDB.baseState = cloneCloudStateSnapshot(CloudDB.state);
       }
     }
 
@@ -375,36 +372,331 @@ function base64ToUtf8(b64) {
   return new TextDecoder().decode(bytes);
 }
 
-// Lê o estado mais recente do Banco de Dados na Nuvem (para todos os clientes)
-async function fetchCloudDatabaseState() {
-  updateCloudSyncBadge("syncing", "Sincronizando estoque...");
+function normalizeCloudStateShape(parsed) {
+  if (!parsed || typeof parsed !== "object") return null;
+  return {
+    version: 2,
+    updatedAt: parsed.updatedAt || null,
+    soldOutIds: Array.isArray(parsed.soldOutIds) ? [...parsed.soldOutIds] : [],
+    productOverrides: parsed.productOverrides && typeof parsed.productOverrides === "object" ? { ...parsed.productOverrides } : {},
+    customProducts: Array.isArray(parsed.customProducts) ? [...parsed.customProducts] : [],
+    customCategories: Array.isArray(parsed.customCategories) ? parsed.customCategories.map(fixMojibake) : [],
+    customBrands: Array.isArray(parsed.customBrands) ? parsed.customBrands.map(fixMojibake) : [],
+    heroBanners: Array.isArray(parsed.heroBanners) ? [...parsed.heroBanners] : null,
+    deletedIds: Array.isArray(parsed.deletedIds) ? [...parsed.deletedIds] : []
+  };
+}
+
+function cloneCloudStateSnapshot(state) {
+  if (!state || typeof state !== "object") return null;
+  try {
+    return JSON.parse(JSON.stringify(state));
+  } catch (e) {
+    return null;
+  }
+}
+
+function enqueueGitHubWrite(taskFn) {
+  const next = CloudDB.writeQueue.catch(() => {}).then(() => taskFn());
+  CloudDB.writeQueue = next.catch(() => {});
+  return next;
+}
+
+async function fetchGitHubBlobJson(sha, authHeaders) {
+  if (!sha || !STORE_CONFIG.cloudRepoApiUrl) return null;
+  const repoRoot = STORE_CONFIG.cloudRepoApiUrl.split("/contents/")[0];
+  const blobUrl = `${repoRoot}/git/blobs/${sha}?t=${Date.now()}`;
+  const blobRes = await fetch(blobUrl, { headers: authHeaders, cache: "no-store" });
+  if (!blobRes.ok) return null;
+  const blobData = await blobRes.json();
+  if (!blobData || !blobData.content) return null;
+  const decoded = base64ToUtf8(blobData.content);
+  return JSON.parse(decoded);
+}
+
+async function fetchRemoteCloudStateWithSha() {
+  const headers = { Accept: "application/vnd.github+json" };
+  if (CloudDB.unlockedToken) {
+    headers.Authorization = `token ${CloudDB.unlockedToken}`;
+  }
+
+  // 1. Leitura principal via API de Contents do GitHub (funciona até 1 MB em 1 requisição)
   try {
     const apiUrl = `${STORE_CONFIG.cloudRepoApiUrl}?t=${Date.now()}`;
-    const headers = { Accept: "application/vnd.github+json" };
-    if (CloudDB.unlockedToken) {
-      headers.Authorization = `token ${CloudDB.unlockedToken}`;
-    }
-
     const res = await fetch(apiUrl, { headers, cache: "no-store" });
     if (res.ok) {
       const data = await res.json();
-      CloudDB.sha = data.sha;
-      if (data.content) {
+      if (data && data.content && String(data.content).trim().length > 0) {
         const decodedJson = base64ToUtf8(data.content);
-        const parsed = JSON.parse(decodedJson);
-        applyIncomingCloudState(parsed);
-        updateCloudSyncBadge("online", "Banco em Nuvem Conectado (Tempo Real)");
-        return;
+        const parsed = normalizeCloudStateShape(JSON.parse(decodedJson));
+        if (parsed) {
+          return { parsed, sha: data.sha || null, authoritative: true, source: "github-contents" };
+        }
+      }
+      // Arquivos > 1 MB retornam content vazio na API Contents -> ler via Git Blobs API (suporta até 100 MB)
+      if (data && data.sha) {
+        const blobParsed = normalizeCloudStateShape(await fetchGitHubBlobJson(data.sha, headers));
+        if (blobParsed) {
+          return { parsed: blobParsed, sha: data.sha, authoritative: true, source: "github-blob" };
+        }
+      }
+    } else if (res.status === 403 || res.status === 422) {
+      // Fallback para arquivos > 1 MB quando Contents retorna 403 too_large: listar pasta db/ para obter o SHA atual
+      try {
+        const dirUrl = STORE_CONFIG.cloudRepoApiUrl.replace(/\/[^/]+$/, `?ref=main&t=${Date.now()}`);
+        const dirRes = await fetch(dirUrl, { headers, cache: "no-store" });
+        if (dirRes.ok) {
+          const entries = await dirRes.json();
+          const entry = Array.isArray(entries) ? entries.find((item) => item.name === "catalog-state.json") : null;
+          if (entry && entry.sha) {
+            const blobParsed = normalizeCloudStateShape(await fetchGitHubBlobJson(entry.sha, headers));
+            if (blobParsed) {
+              return { parsed: blobParsed, sha: entry.sha, authoritative: true, source: "github-dir-blob" };
+            }
+          }
+        }
+      } catch (dirErr) {
+        console.warn("Falha ao ler via pasta/blob do GitHub:", dirErr);
       }
     }
+  } catch (apiErr) {
+    console.warn("Falha na leitura via API GitHub:", apiErr);
+  }
 
-    // Fallback: leitura direta do arquivo JSON publicado
-    const fallbackRes = await fetch(`db/catalog-state.json?t=${Date.now()}`, { cache: "no-store" });
-    if (fallbackRes.ok) {
-      const parsed = await fallbackRes.json();
-      applyIncomingCloudState(parsed);
-      updateCloudSyncBadge("online", "Catálogo Sincronizado");
+  // 2. Fallback para raw.githubusercontent.com (atualizado com main mesmo em rate-limit anônimo ou > 1 MB)
+  try {
+    const rawBase = (STORE_CONFIG.cloudUploadsCdnBaseUrl || "https://raw.githubusercontent.com/felipesfs7/happy-kids-moda-infantil/main/assets/uploads")
+      .replace(/\/assets\/uploads\/?$/, "");
+    const rawRes = await fetch(`${rawBase}/db/catalog-state.json?t=${Date.now()}`, { cache: "no-store" });
+    if (rawRes.ok) {
+      const rawJson = await rawRes.json();
+      const parsed = normalizeCloudStateShape(rawJson);
+      if (parsed) {
+        return { parsed, sha: null, authoritative: false, source: "github-raw" };
+      }
     }
+  } catch (rawErr) {
+    console.warn("Falha na leitura via raw.githubusercontent:", rawErr);
+  }
+
+  // 3. Último fallback: JSON estático hospedado junto ao site
+  const fallbackRes = await fetch(`db/catalog-state.json?t=${Date.now()}`, { cache: "no-store" });
+  if (fallbackRes.ok) {
+    const parsed = normalizeCloudStateShape(await fallbackRes.json());
+    if (parsed) {
+      return { parsed, sha: null, authoritative: false, source: "local-static" };
+    }
+  }
+
+  return null;
+}
+
+function mergeOrderedStringSets(baseArr, remoteArr, localArr, caseInsensitive = false) {
+  const norm = (v) => {
+    const s = String(v || "").trim();
+    return caseInsensitive ? s.toLowerCase() : s;
+  };
+  const baseKeys = new Set((baseArr || []).map(norm).filter(Boolean));
+  const localKeys = new Set((localArr || []).map(norm).filter(Boolean));
+  const removedByLocal = new Set([...baseKeys].filter((k) => !localKeys.has(k)));
+  const addedByLocal = (localArr || []).filter((item) => {
+    const k = norm(item);
+    return k && !baseKeys.has(k);
+  });
+
+  const out = [];
+  const seen = new Set();
+  for (const item of remoteArr || []) {
+    const k = norm(item);
+    if (!k || removedByLocal.has(k) || seen.has(k)) continue;
+    seen.add(k);
+    out.push(String(item).trim());
+  }
+  for (const item of addedByLocal) {
+    const k = norm(item);
+    if (!k || seen.has(k)) continue;
+    seen.add(k);
+    out.push(String(item).trim());
+  }
+  return out;
+}
+
+function mergeCloudStates(baseState, remoteState, localState) {
+  const base = normalizeCloudStateShape(baseState) || {
+    version: 2,
+    updatedAt: null,
+    soldOutIds: [],
+    productOverrides: {},
+    customProducts: [],
+    customCategories: [],
+    customBrands: [],
+    heroBanners: null,
+    deletedIds: []
+  };
+  const remote = normalizeCloudStateShape(remoteState) || base;
+  const local = normalizeCloudStateShape(localState) || base;
+
+  const baseDeleted = new Set(base.deletedIds || []);
+  const localDeleted = new Set(local.deletedIds || []);
+  const deletedRemovedLocally = new Set([...baseDeleted].filter((id) => !localDeleted.has(id)));
+  const deletedAddedLocally = [...localDeleted].filter((id) => !baseDeleted.has(id));
+
+  const mergedDeletedIds = [];
+  const deletedSeen = new Set();
+  for (const id of [...(remote.deletedIds || []), ...deletedAddedLocally]) {
+    if (!id || deletedRemovedLocally.has(id) || deletedSeen.has(id)) continue;
+    deletedSeen.add(id);
+    mergedDeletedIds.push(id);
+  }
+  const mergedDeletedSet = new Set(mergedDeletedIds);
+
+  const mergedSoldOut = mergeOrderedStringSets(base.soldOutIds, remote.soldOutIds, local.soldOutIds, false)
+    .filter((id) => !mergedDeletedSet.has(id));
+  const mergedCategories = mergeOrderedStringSets(base.customCategories, remote.customCategories, local.customCategories, true);
+  const mergedBrands = mergeOrderedStringSets(base.customBrands, remote.customBrands, local.customBrands, true);
+
+  // Merge productOverrides
+  const mergedOverrides = { ...(remote.productOverrides || {}) };
+  const baseOv = base.productOverrides || {};
+  const localOv = local.productOverrides || {};
+  Object.keys(baseOv).forEach((k) => {
+    if (!(k in localOv)) {
+      delete mergedOverrides[k];
+    }
+  });
+  Object.keys(localOv).forEach((k) => {
+    if (mergedDeletedSet.has(k)) {
+      delete mergedOverrides[k];
+      return;
+    }
+    const baseStr = JSON.stringify(baseOv[k] || null);
+    const localStr = JSON.stringify(localOv[k] || null);
+    if (localStr !== baseStr || !(k in mergedOverrides)) {
+      mergedOverrides[k] = cloneCloudStateSnapshot(localOv[k]);
+    }
+  });
+
+  // Merge customProducts (3-way por ID: preserva tudo do servidor + edições/novos produtos locais)
+  const baseProdMap = new Map();
+  (base.customProducts || []).forEach((p) => { if (p && p.id) baseProdMap.set(p.id, p); });
+
+  const localEditedMap = new Map();
+  const localAddedList = [];
+  (local.customProducts || []).forEach((p) => {
+    if (!p || !p.id || mergedDeletedSet.has(p.id)) return;
+    const baseItem = baseProdMap.get(p.id);
+    if (!baseItem) {
+      localAddedList.push(cloneCloudStateSnapshot(p));
+    } else if (JSON.stringify(p) !== JSON.stringify(baseItem)) {
+      localEditedMap.set(p.id, cloneCloudStateSnapshot(p));
+    }
+  });
+
+  const mergedProducts = [];
+  const prodSeen = new Set();
+  for (const p of localAddedList) {
+    if (!p || !p.id || mergedDeletedSet.has(p.id) || prodSeen.has(p.id)) continue;
+    prodSeen.add(p.id);
+    mergedProducts.push(p);
+  }
+  for (const p of remote.customProducts || []) {
+    if (!p || !p.id || mergedDeletedSet.has(p.id) || prodSeen.has(p.id)) continue;
+    prodSeen.add(p.id);
+    if (localEditedMap.has(p.id)) {
+      mergedProducts.push(localEditedMap.get(p.id));
+    } else {
+      mergedProducts.push(cloneCloudStateSnapshot(p));
+    }
+  }
+
+  // Merge heroBanners se houve alteração local em relação ao base
+  let mergedHeroBanners = Array.isArray(remote.heroBanners) ? cloneCloudStateSnapshot(remote.heroBanners) : null;
+  if (JSON.stringify(local.heroBanners || null) !== JSON.stringify(base.heroBanners || null)) {
+    if (local.heroBanners === null) {
+      mergedHeroBanners = null;
+    } else if (Array.isArray(local.heroBanners) && Array.isArray(remote.heroBanners)) {
+      const baseBannerMap = new Map((base.heroBanners || []).map((b) => [String(b.id), b]));
+      const localBannerIds = new Set(local.heroBanners.map((b) => String(b.id)));
+      const removedBannerIds = new Set([...baseBannerMap.keys()].filter((id) => !localBannerIds.has(id)));
+      const addedBanners = local.heroBanners.filter((b) => !baseBannerMap.has(String(b.id)));
+
+      const outBanners = [];
+      const bSeen = new Set();
+      for (const b of addedBanners) {
+        const bid = String(b.id);
+        if (!bSeen.has(bid)) {
+          bSeen.add(bid);
+          outBanners.push(cloneCloudStateSnapshot(b));
+        }
+      }
+      for (const b of remote.heroBanners) {
+        const bid = String(b.id);
+        if (removedBannerIds.has(bid) || bSeen.has(bid)) continue;
+        bSeen.add(bid);
+        outBanners.push(cloneCloudStateSnapshot(b));
+      }
+      mergedHeroBanners = outBanners;
+    } else {
+      mergedHeroBanners = cloneCloudStateSnapshot(local.heroBanners);
+    }
+  }
+
+  return {
+    version: 2,
+    updatedAt: new Date().toISOString(),
+    soldOutIds: mergedSoldOut,
+    productOverrides: mergedOverrides,
+    customProducts: mergedProducts,
+    customCategories: mergedCategories,
+    customBrands: mergedBrands,
+    heroBanners: mergedHeroBanners,
+    deletedIds: mergedDeletedIds
+  };
+}
+
+// Lê o estado mais recente do Banco de Dados na Nuvem (para todos os clientes)
+async function fetchCloudDatabaseState() {
+  if (CloudDB.isSyncing) return;
+  updateCloudSyncBadge("syncing", "Sincronizando estoque...");
+  try {
+    const result = await fetchRemoteCloudStateWithSha();
+    if (!result || !result.parsed) {
+      updateCloudSyncBadge("local", "Modo Local");
+      return;
+    }
+
+    const incomingTs = result.parsed.updatedAt ? new Date(result.parsed.updatedAt).getTime() : 0;
+    const localTs = CloudDB.state && CloudDB.state.updatedAt ? new Date(CloudDB.state.updatedAt).getTime() : 0;
+    const hasLocalProducts = Array.isArray(CloudDB.state.customProducts) && CloudDB.state.customProducts.length > 0;
+
+    if (!result.authoritative) {
+      // NUNCA sobrescreve cache local mais recente com fallback estático/CDN mais antigo
+      if (hasLocalProducts && localTs > incomingTs) {
+        updateCloudSyncBadge("online", "Catálogo Sincronizado (Cache Atualizado)");
+        return;
+      }
+      if (!CloudDB.baseState) {
+        CloudDB.baseState = cloneCloudStateSnapshot(result.parsed);
+      }
+      applyIncomingCloudState(result.parsed);
+      updateCloudSyncBadge("online", "Catálogo Sincronizado");
+      return;
+    }
+
+    // Leitura autoritativa direto do GitHub (API Contents ou Blobs até 100 MB)
+    CloudDB.sha = result.sha;
+    CloudDB.loadedFromAuthoritativeRemote = true;
+
+    if (CloudDB.hasPendingLocalChanges && CloudDB.baseState) {
+      const merged = mergeCloudStates(CloudDB.baseState, result.parsed, CloudDB.state);
+      CloudDB.baseState = cloneCloudStateSnapshot(result.parsed);
+      applyIncomingCloudState(merged);
+    } else {
+      CloudDB.baseState = cloneCloudStateSnapshot(result.parsed);
+      applyIncomingCloudState(result.parsed);
+    }
+
+    updateCloudSyncBadge("online", "Banco em Nuvem Conectado (Tempo Real)");
   } catch (err) {
     console.warn("Modo offline/cache local ativo:", err);
     updateCloudSyncBadge("local", "Modo Local");
@@ -412,17 +704,11 @@ async function fetchCloudDatabaseState() {
 }
 
 function applyIncomingCloudState(parsed) {
-  if (!parsed || typeof parsed !== "object") return;
+  const normalized = normalizeCloudStateShape(parsed);
+  if (!normalized) return;
   CloudDB.state = {
-    version: 2,
-    updatedAt: parsed.updatedAt || new Date().toISOString(),
-    soldOutIds: Array.isArray(parsed.soldOutIds) ? parsed.soldOutIds : [],
-    productOverrides: parsed.productOverrides || {},
-    customProducts: Array.isArray(parsed.customProducts) ? parsed.customProducts : [],
-    customCategories: Array.isArray(parsed.customCategories) ? parsed.customCategories.map(fixMojibake) : [],
-    customBrands: Array.isArray(parsed.customBrands) ? parsed.customBrands.map(fixMojibake) : [],
-    heroBanners: Array.isArray(parsed.heroBanners) ? parsed.heroBanners : null,
-    deletedIds: Array.isArray(parsed.deletedIds) ? parsed.deletedIds : []
+    ...normalized,
+    updatedAt: normalized.updatedAt || new Date().toISOString()
   };
   saveCloudCacheLocally();
   rebuildCatalogFromState();
@@ -430,9 +716,10 @@ function applyIncomingCloudState(parsed) {
   checkDeepLinkProduct();
 }
 
-// Salva imediatamente qualquer alteração do lojista no Banco de Dados em Nuvem
+// Salva imediatamente qualquer alteração do lojista no Banco de Dados em Nuvem (enfileirado + 3-way merge)
 async function syncCloudDatabase(actionDescription = "Atualização de estoque pelo Painel do Lojista") {
   CloudDB.state.updatedAt = new Date().toISOString();
+  CloudDB.hasPendingLocalChanges = true;
   saveCloudCacheLocally();
   rebuildCatalogFromState();
   renderAll();
@@ -443,60 +730,40 @@ async function syncCloudDatabase(actionDescription = "Atualização de estoque p
 
   updateCloudSyncBadge("syncing", "Salvando no banco em nuvem...");
 
-  try {
-    // Caso ainda não tenha o SHA atual do arquivo na nuvem, busca primeiro
-    if (!CloudDB.sha) {
-      const checkRes = await fetch(`${STORE_CONFIG.cloudRepoApiUrl}?t=${Date.now()}`, {
-        headers: {
-          Authorization: `token ${CloudDB.unlockedToken}`,
-          Accept: "application/vnd.github+json"
-        },
-        cache: "no-store"
-      });
-      if (checkRes.ok) {
-        const checkData = await checkRes.json();
-        CloudDB.sha = checkData.sha;
+  return enqueueGitHubWrite(async () => {
+    CloudDB.isSyncing = true;
+    try {
+      // Se esta sessão nunca carregou o estado autoritativo do GitHub ou não tem SHA,
+      // lê o remoto antes de gravar e faz 3-way merge para JAMAIS apagar produtos recentes.
+      if (!CloudDB.loadedFromAuthoritativeRemote || !CloudDB.sha) {
+        const preCheck = await fetchRemoteCloudStateWithSha();
+        if (preCheck && preCheck.authoritative && preCheck.parsed) {
+          CloudDB.sha = preCheck.sha;
+          CloudDB.loadedFromAuthoritativeRemote = true;
+          const remoteTs = preCheck.parsed.updatedAt ? new Date(preCheck.parsed.updatedAt).getTime() : 0;
+          const baseTs = CloudDB.baseState && CloudDB.baseState.updatedAt ? new Date(CloudDB.baseState.updatedAt).getTime() : 0;
+          if (!CloudDB.baseState || remoteTs > baseTs || (preCheck.parsed.customProducts || []).length !== (CloudDB.baseState.customProducts || []).length) {
+            const mergedBeforePut = mergeCloudStates(CloudDB.baseState, preCheck.parsed, CloudDB.state);
+            CloudDB.state = mergedBeforePut;
+            CloudDB.baseState = cloneCloudStateSnapshot(preCheck.parsed);
+            saveCloudCacheLocally();
+            rebuildCatalogFromState();
+            renderAll();
+          }
+        }
       }
-    }
 
-    const jsonString = JSON.stringify(CloudDB.state, null, 2);
-    const bodyPayload = {
-      message: `CMS Happy Kids: ${actionDescription}`,
-      content: utf8ToBase64(jsonString),
-      branch: "main"
-    };
-    if (CloudDB.sha) {
-      bodyPayload.sha = CloudDB.sha;
-    }
-
-    const putRes = await fetch(STORE_CONFIG.cloudRepoApiUrl, {
-      method: "PUT",
-      headers: {
-        Authorization: `token ${CloudDB.unlockedToken}`,
-        Accept: "application/vnd.github+json",
-        "Content-Type": "application/json"
-      },
-      body: JSON.stringify(bodyPayload)
-    });
-
-    if (putRes.ok) {
-      const putData = await putRes.json();
-      if (putData && putData.content && putData.content.sha) {
-        CloudDB.sha = putData.content.sha;
-      }
-      CloudDB.lastSyncedAt = new Date();
-      updateCloudSyncBadge("online", "Salvo na Nuvem! Visível para todos os clientes");
-    } else {
-      // Se houve conflito de SHA, busca o novo SHA e tenta novamente 1 vez
-      const retryGet = await fetch(`${STORE_CONFIG.cloudRepoApiUrl}?t=${Date.now()}`, {
-        headers: { Authorization: `token ${CloudDB.unlockedToken}` },
-        cache: "no-store"
-      });
-      if (retryGet.ok) {
-        const retryData = await retryGet.json();
-        CloudDB.sha = retryData.sha;
-        bodyPayload.sha = CloudDB.sha;
-        const retryPut = await fetch(STORE_CONFIG.cloudRepoApiUrl, {
+      const doPut = async (shaToUse) => {
+        const jsonString = JSON.stringify(CloudDB.state, null, 2);
+        const bodyPayload = {
+          message: `CMS Happy Kids: ${actionDescription}`,
+          content: utf8ToBase64(jsonString),
+          branch: "main"
+        };
+        if (shaToUse) {
+          bodyPayload.sha = shaToUse;
+        }
+        return fetch(STORE_CONFIG.cloudRepoApiUrl, {
           method: "PUT",
           headers: {
             Authorization: `token ${CloudDB.unlockedToken}`,
@@ -505,19 +772,56 @@ async function syncCloudDatabase(actionDescription = "Atualização de estoque p
           },
           body: JSON.stringify(bodyPayload)
         });
+      };
+
+      let putRes = await doPut(CloudDB.sha);
+      if (putRes.ok) {
+        const putData = await putRes.json();
+        if (putData && putData.content && putData.content.sha) {
+          CloudDB.sha = putData.content.sha;
+        }
+        CloudDB.lastSyncedAt = new Date();
+        CloudDB.loadedFromAuthoritativeRemote = true;
+        CloudDB.hasPendingLocalChanges = false;
+        CloudDB.baseState = cloneCloudStateSnapshot(CloudDB.state);
+        updateCloudSyncBadge("online", "Salvo na Nuvem! Visível para todos os clientes");
+        return;
+      }
+
+      // Em conflito de SHA (409/422), busca remoto atualizado (suportando > 1 MB) e faz 3-way merge sem perder nada!
+      const conflictRemote = await fetchRemoteCloudStateWithSha();
+      if (conflictRemote && conflictRemote.authoritative && conflictRemote.parsed) {
+        const merged = mergeCloudStates(CloudDB.baseState, conflictRemote.parsed, CloudDB.state);
+        CloudDB.state = merged;
+        CloudDB.sha = conflictRemote.sha;
+        CloudDB.baseState = cloneCloudStateSnapshot(conflictRemote.parsed);
+        saveCloudCacheLocally();
+        rebuildCatalogFromState();
+        renderAll();
+
+        const retryPut = await doPut(CloudDB.sha);
         if (retryPut.ok) {
           const retryPutData = await retryPut.json();
-          CloudDB.sha = retryPutData.content.sha;
+          if (retryPutData && retryPutData.content && retryPutData.content.sha) {
+            CloudDB.sha = retryPutData.content.sha;
+          }
+          CloudDB.lastSyncedAt = new Date();
+          CloudDB.loadedFromAuthoritativeRemote = true;
+          CloudDB.hasPendingLocalChanges = false;
+          CloudDB.baseState = cloneCloudStateSnapshot(CloudDB.state);
           updateCloudSyncBadge("online", "Salvo na Nuvem! Visível para todos os clientes");
           return;
         }
       }
+
       updateCloudSyncBadge("warning", "Salvo neste aparelho (aguardando rede)");
+    } catch (err) {
+      console.warn("Erro ao sincronizar na nuvem:", err);
+      updateCloudSyncBadge("warning", "Salvo neste aparelho (sem conexão)");
+    } finally {
+      CloudDB.isSyncing = false;
     }
-  } catch (err) {
-    console.warn("Erro ao sincronizar na nuvem:", err);
-    updateCloudSyncBadge("warning", "Salvo neste aparelho (sem conexão)");
-  }
+  });
 }
 
 function updateCloudSyncBadge(status, text) {
@@ -3528,7 +3832,12 @@ function handleAdminBannerImageUpload(event) {
       updateAdminBannerPreview(dataUrl);
 
       showToast("Otimizando foto da coleção na nuvem...", "info");
-      const cloudImageUrl = await uploadImageToCloudStorage(dataUrl);
+      const uploadPromise = uploadImageToCloudStorage(dataUrl);
+      AppState.admin.pendingBannerUploadPromise = uploadPromise;
+      const cloudImageUrl = await uploadPromise;
+      if (AppState.admin.pendingBannerUploadPromise === uploadPromise) {
+        AppState.admin.pendingBannerUploadPromise = null;
+      }
       if (cloudImageUrl) {
         AppState.admin.uploadedBannerDataUrl = cloudImageUrl;
         if (urlInput) urlInput.value = cloudImageUrl;
@@ -3557,9 +3866,17 @@ async function addHeroBannerFromAdmin() {
 
   if (imageUrl.startsWith("data:image/")) {
     showToast("Finalizando envio da foto do banner para a nuvem...", "info");
-    const uploadedUrl = await uploadImageToCloudStorage(imageUrl);
-    if (uploadedUrl) {
-      imageUrl = uploadedUrl;
+    if (AppState.admin.pendingBannerUploadPromise) {
+      const pendingUrl = await AppState.admin.pendingBannerUploadPromise;
+      if (pendingUrl) {
+        imageUrl = pendingUrl;
+      }
+    }
+    if (imageUrl.startsWith("data:image/")) {
+      const uploadedUrl = await uploadImageToCloudStorage(imageUrl);
+      if (uploadedUrl) {
+        imageUrl = uploadedUrl;
+      }
     }
   }
 
@@ -3841,42 +4158,49 @@ function selectAdminSizePreset(preset) {
 }
 
 async function uploadImageToCloudStorage(dataUrl) {
-  try {
-    if (!CloudDB.unlockedToken) {
-      CloudDB.unlockedToken = unlockCloudWriteToken(STORE_CONFIG.adminPassword || "210845");
+  return enqueueGitHubWrite(async () => {
+    try {
+      if (!CloudDB.unlockedToken) {
+        CloudDB.unlockedToken = unlockCloudWriteToken(STORE_CONFIG.adminPassword || "210845");
+      }
+      const base64Content = dataUrl && dataUrl.includes(",") ? dataUrl.split(",")[1] : "";
+      if (!base64Content || !CloudDB.unlockedToken) return null;
+
+      const apiBase =
+        STORE_CONFIG.cloudUploadsApiBaseUrl ||
+        "https://api.github.com/repos/felipesfs7/happy-kids-moda-infantil/contents/assets/uploads";
+      const cdnBase =
+        STORE_CONFIG.cloudUploadsCdnBaseUrl ||
+        "https://raw.githubusercontent.com/felipesfs7/happy-kids-moda-infantil/main/assets/uploads";
+
+      for (let attempt = 0; attempt < 2; attempt++) {
+        const fileName = `hk-${Date.now()}-${Math.floor(100 + Math.random() * 899)}.jpg`;
+        const res = await fetch(`${apiBase}/${fileName}`, {
+          method: "PUT",
+          headers: {
+            Authorization: `token ${CloudDB.unlockedToken}`,
+            Accept: "application/vnd.github+json",
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify({
+            message: `Upload de foto do produto: ${fileName}`,
+            content: base64Content,
+            branch: "main"
+          })
+        });
+
+        if (res.ok) {
+          return `${cdnBase}/${fileName}`;
+        }
+        if (attempt === 0) {
+          await new Promise((r) => setTimeout(r, 500));
+        }
+      }
+    } catch (err) {
+      console.warn("Fallback local para imagem:", err);
     }
-    const base64Content = dataUrl.split(",")[1];
-    if (!base64Content || !CloudDB.unlockedToken) return null;
-
-    const fileName = `hk-${Date.now()}-${Math.floor(100 + Math.random() * 899)}.jpg`;
-    const apiBase =
-      STORE_CONFIG.cloudUploadsApiBaseUrl ||
-      "https://api.github.com/repos/felipesfs7/happy-kids-moda-infantil/contents/assets/uploads";
-    const cdnBase =
-      STORE_CONFIG.cloudUploadsCdnBaseUrl ||
-      "https://raw.githubusercontent.com/felipesfs7/happy-kids-moda-infantil/main/assets/uploads";
-
-    const res = await fetch(`${apiBase}/${fileName}`, {
-      method: "PUT",
-      headers: {
-        Authorization: `token ${CloudDB.unlockedToken}`,
-        Accept: "application/vnd.github+json",
-        "Content-Type": "application/json"
-      },
-      body: JSON.stringify({
-        message: `Upload de foto do produto: ${fileName}`,
-        content: base64Content,
-        branch: "main"
-      })
-    });
-
-    if (res.ok) {
-      return `${cdnBase}/${fileName}`;
-    }
-  } catch (err) {
-    console.warn("Fallback local para imagem:", err);
-  }
-  return null;
+    return null;
+  });
 }
 
 function handleAdminImageUpload(event) {
@@ -3912,7 +4236,12 @@ function handleAdminImageUpload(event) {
       updateAdminImagePreview(dataUrl);
 
       showToast("Otimizando e salvando foto na nuvem...", "info");
-      const cloudImageUrl = await uploadImageToCloudStorage(dataUrl);
+      const uploadPromise = uploadImageToCloudStorage(dataUrl);
+      AppState.admin.pendingImageUploadPromise = uploadPromise;
+      const cloudImageUrl = await uploadPromise;
+      if (AppState.admin.pendingImageUploadPromise === uploadPromise) {
+        AppState.admin.pendingImageUploadPromise = null;
+      }
       if (cloudImageUrl) {
         AppState.admin.uploadedImageDataUrl = cloudImageUrl;
         if (urlInput) urlInput.value = cloudImageUrl;
@@ -4092,9 +4421,17 @@ async function handleAdminFormSubmit(event) {
 
   if (finalImage.startsWith("data:image/")) {
     showToast("Finalizando envio da foto para a nuvem...", "info");
-    const uploadedUrl = await uploadImageToCloudStorage(finalImage);
-    if (uploadedUrl) {
-      finalImage = uploadedUrl;
+    if (AppState.admin.pendingImageUploadPromise) {
+      const pendingUrl = await AppState.admin.pendingImageUploadPromise;
+      if (pendingUrl) {
+        finalImage = pendingUrl;
+      }
+    }
+    if (finalImage.startsWith("data:image/")) {
+      const uploadedUrl = await uploadImageToCloudStorage(finalImage);
+      if (uploadedUrl) {
+        finalImage = uploadedUrl;
+      }
     }
   }
 
@@ -4298,6 +4635,7 @@ function editProductInAdmin(productId) {
 function resetAdminForm() {
   AppState.admin.editingId = null;
   AppState.admin.uploadedImageDataUrl = "";
+  AppState.admin.pendingImageUploadPromise = null;
 
   const form = document.getElementById("admin-product-form");
   if (form) form.reset();
