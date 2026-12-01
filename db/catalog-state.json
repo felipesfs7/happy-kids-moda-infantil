@@ -1,12 +1,50 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-01T17:08:08.601Z",
+  "updatedAt": "2026-12-01T17:08:49.414Z",
   "soldOutIds": [
     "hk-custom-881125",
     "hk-custom-115450"
   ],
   "productOverrides": {},
   "customProducts": [
+    {
+      "id": "hk-custom-929413",
+      "sku": "CÓD. 106",
+      "name": "CONJUNTO CAMISETA MEIA MALHA E BERMUDA DE MOLETINHO",
+      "color": "TERRA",
+      "price": 94.9,
+      "oldPrice": null,
+      "onSale": false,
+      "gender": "Masculino",
+      "category": "Conjuntos",
+      "brand": "Alakazoo",
+      "season": "Verão",
+      "ageGroup": "1-a-3",
+      "ageLabel": "Tam. 1 ao 3",
+      "sizes": [
+        "1",
+        "2",
+        "3"
+      ],
+      "registeredSizes": [
+        "1",
+        "2",
+        "3"
+      ],
+      "badge": "Novo",
+      "featured": true,
+      "images": [
+        "https://raw.githubusercontent.com/felipesfs7/happy-kids-moda-infantil/main/assets/uploads/hk-1796144908135-296.jpg"
+      ],
+      "description": "Peça especial da coleção Happy Kids Moda Infantil, unindo conforto, liberdade de movimento e muito estilo.",
+      "fabric": "Tecido selecionado de toque macio e alta durabilidade.",
+      "washing": [
+        "Lavar com cores similares e sabão neutro",
+        "Não utilizar alvejantes com cloro",
+        "Secar à sombra"
+      ],
+      "createdAt": "2026-12-01"
+    },
     {
       "id": "hk-custom-888600",
       "sku": "CÓD. 106",
