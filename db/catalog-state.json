@@ -1,12 +1,52 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-01T17:27:22.350Z",
+  "updatedAt": "2026-12-01T17:27:45.997Z",
   "soldOutIds": [
     "hk-custom-881125",
     "hk-custom-115450"
   ],
   "productOverrides": {},
   "customProducts": [
+    {
+      "id": "hk-custom-065995",
+      "sku": "CÓD. 141",
+      "name": "CONJUNTO BODY POLO E BERMUDA SUEDINE",
+      "color": null,
+      "price": 109.9,
+      "oldPrice": null,
+      "onSale": false,
+      "gender": "Masculino",
+      "category": "Conjuntos",
+      "brand": "IAZE",
+      "season": "Verão",
+      "ageGroup": "4-a-10",
+      "ageLabel": "Tam. P ao 18",
+      "sizes": [
+        "P",
+        "M",
+        "G",
+        "18"
+      ],
+      "registeredSizes": [
+        "P",
+        "M",
+        "G",
+        "18"
+      ],
+      "badge": "Novo",
+      "featured": true,
+      "images": [
+        "https://raw.githubusercontent.com/felipesfs7/happy-kids-moda-infantil/main/assets/uploads/hk-1796146064135-673.jpg"
+      ],
+      "description": "Peça especial da coleção Happy Kids Moda Infantil, unindo conforto, liberdade de movimento e muito estilo.",
+      "fabric": "Tecido selecionado de toque macio e alta durabilidade.",
+      "washing": [
+        "Lavar com cores similares e sabão neutro",
+        "Não utilizar alvejantes com cloro",
+        "Secar à sombra"
+      ],
+      "createdAt": "2026-12-01"
+    },
     {
       "id": "hk-custom-582573",
       "sku": "CÓD. 118",
