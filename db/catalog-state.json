@@ -1,11 +1,45 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-02T13:56:00.499Z",
+  "updatedAt": "2026-12-02T17:36:40.338Z",
   "soldOutIds": [
     "hk-custom-881125"
   ],
   "productOverrides": {},
   "customProducts": [
+    {
+      "id": "hk-custom-000334",
+      "sku": "CÓD. 119",
+      "name": "CONJUNTO BLUSA E SHORT MALHA FLAMÊ",
+      "color": "VERDE",
+      "price": 149.9,
+      "oldPrice": null,
+      "onSale": false,
+      "gender": "Feminino",
+      "category": "Conjuntos",
+      "brand": "Alakazoo",
+      "season": "Verão",
+      "ageGroup": "4-a-10",
+      "ageLabel": "Tam. 18",
+      "sizes": [
+        "18"
+      ],
+      "registeredSizes": [
+        "18"
+      ],
+      "badge": "Novo",
+      "featured": true,
+      "images": [
+        "https://raw.githubusercontent.com/felipesfs7/happy-kids-moda-infantil/main/assets/uploads/hk-1796232902500-607.jpg"
+      ],
+      "description": "Peça especial da coleção Happy Kids Moda Infantil, unindo conforto, liberdade de movimento e muito estilo.",
+      "fabric": "Tecido selecionado de toque macio e alta durabilidade.",
+      "washing": [
+        "Lavar com cores similares e sabão neutro",
+        "Não utilizar alvejantes com cloro",
+        "Secar à sombra"
+      ],
+      "createdAt": "2026-12-02"
+    },
     {
       "id": "hk-custom-156930",
       "sku": "CÓD. 138",
