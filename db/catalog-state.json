@@ -1,9 +1,8 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-02T13:19:38.029Z",
+  "updatedAt": "2026-12-02T13:21:32.661Z",
   "soldOutIds": [
-    "hk-custom-881125",
-    "hk-custom-115450"
+    "hk-custom-881125"
   ],
   "productOverrides": {},
   "customProducts": [
@@ -6296,7 +6295,7 @@
       "sku": "CÓD. 30",
       "name": "CONJUNTO BLUSA E SHORT SAIA EM MALHA TRABALHADA",
       "color": "SALMÃO",
-      "price": 129.9,
+      "price": 119.9,
       "oldPrice": null,
       "onSale": false,
       "gender": "Feminino",
@@ -6304,10 +6303,14 @@
       "brand": "Alakazoo",
       "season": "Verão",
       "ageGroup": "4-a-10",
-      "ageLabel": "Tam. 12",
-      "sizes": [],
+      "ageLabel": "Tam. 6 ao 10",
+      "sizes": [
+        "6",
+        "10"
+      ],
       "registeredSizes": [
-        "12"
+        "6",
+        "10"
       ],
       "badge": "Novo",
       "featured": true,
