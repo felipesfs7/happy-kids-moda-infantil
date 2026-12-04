@@ -1,11 +1,49 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-04T16:54:32.705Z",
+  "updatedAt": "2026-12-04T16:55:40.425Z",
   "soldOutIds": [
     "hk-custom-881125"
   ],
   "productOverrides": {},
   "customProducts": [
+    {
+      "id": "hk-custom-340424",
+      "sku": "CÓD. 142",
+      "name": "CONJUNTO BODY SUEDINE BERMUDA MALHA COLMÉIA",
+      "color": null,
+      "price": 99.9,
+      "oldPrice": null,
+      "onSale": false,
+      "gender": "Masculino",
+      "category": "Conjuntos",
+      "brand": "IAZE",
+      "season": "Verão",
+      "ageGroup": "bebe",
+      "ageLabel": "Tam. P ao G",
+      "sizes": [
+        "P",
+        "M",
+        "G"
+      ],
+      "registeredSizes": [
+        "P",
+        "M",
+        "G"
+      ],
+      "badge": "Novo",
+      "featured": true,
+      "images": [
+        "https://raw.githubusercontent.com/felipesfs7/happy-kids-moda-infantil/main/assets/uploads/hk-1796403295005-280.jpg"
+      ],
+      "description": "Peça especial da coleção Happy Kids Moda Infantil, unindo conforto, liberdade de movimento e muito estilo.",
+      "fabric": "Tecido selecionado de toque macio e alta durabilidade.",
+      "washing": [
+        "Lavar com cores similares e sabão neutro",
+        "Não utilizar alvejantes com cloro",
+        "Secar à sombra"
+      ],
+      "createdAt": "2026-12-04"
+    },
     {
       "id": "hk-custom-272704",
       "sku": "CÓD. 146",
