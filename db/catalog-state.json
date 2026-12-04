@@ -1,11 +1,45 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-04T16:52:23.883Z",
+  "updatedAt": "2026-12-04T16:53:21.414Z",
   "soldOutIds": [
     "hk-custom-881125"
   ],
   "productOverrides": {},
   "customProducts": [
+    {
+      "id": "hk-custom-201413",
+      "sku": "CÓD. 150",
+      "name": "CONJUNTO BLUSA E SHORT MALHA TRABALHADA",
+      "color": "ROSA",
+      "price": 119.9,
+      "oldPrice": null,
+      "onSale": false,
+      "gender": "Feminino",
+      "category": "Conjuntos",
+      "brand": "IAZE",
+      "season": "Verão",
+      "ageGroup": "bebe",
+      "ageLabel": "Tam. M",
+      "sizes": [
+        "M"
+      ],
+      "registeredSizes": [
+        "M"
+      ],
+      "badge": "Novo",
+      "featured": true,
+      "images": [
+        "https://raw.githubusercontent.com/felipesfs7/happy-kids-moda-infantil/main/assets/uploads/hk-1796403156266-701.jpg"
+      ],
+      "description": "Peça especial da coleção Happy Kids Moda Infantil, unindo conforto, liberdade de movimento e muito estilo.",
+      "fabric": "Tecido selecionado de toque macio e alta durabilidade.",
+      "washing": [
+        "Lavar com cores similares e sabão neutro",
+        "Não utilizar alvejantes com cloro",
+        "Secar à sombra"
+      ],
+      "createdAt": "2026-12-04"
+    },
     {
       "id": "hk-custom-143882",
       "sku": "CÓD. 150",
