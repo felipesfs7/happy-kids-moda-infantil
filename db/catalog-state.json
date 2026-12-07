@@ -1,11 +1,45 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-07T17:03:31.764Z",
+  "updatedAt": "2026-12-07T17:04:27.371Z",
   "soldOutIds": [
     "hk-custom-881125"
   ],
   "productOverrides": {},
   "customProducts": [
+    {
+      "id": "hk-custom-067370",
+      "sku": "CÓD. P 18385",
+      "name": "BLUSA DE PISCINA TERMICA",
+      "color": "ROSA",
+      "price": 35,
+      "oldPrice": 49.9,
+      "onSale": true,
+      "gender": "Feminino",
+      "category": "Moda Praia",
+      "brand": "BICHO BAGUNÇA",
+      "season": "Verão",
+      "ageGroup": "bebe",
+      "ageLabel": "Tam. 1",
+      "sizes": [
+        "1"
+      ],
+      "registeredSizes": [
+        "1"
+      ],
+      "badge": "Novo",
+      "featured": true,
+      "images": [
+        "https://raw.githubusercontent.com/felipesfs7/happy-kids-moda-infantil/main/assets/uploads/hk-1796663022237-749.jpg"
+      ],
+      "description": "Peça especial da coleção Happy Kids Moda Infantil, unindo conforto, liberdade de movimento e muito estilo.",
+      "fabric": "Tecido selecionado de toque macio e alta durabilidade.",
+      "washing": [
+        "Lavar com cores similares e sabão neutro",
+        "Não utilizar alvejantes com cloro",
+        "Secar à sombra"
+      ],
+      "createdAt": "2026-12-07"
+    },
     {
       "id": "hk-custom-011763",
       "sku": "CÓD. P 18385",
