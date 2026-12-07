@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-07T18:31:32.071Z",
+  "updatedAt": "2026-12-07T18:35:37.791Z",
   "soldOutIds": [
     "hk-custom-881125"
   ],
@@ -34,6 +34,42 @@
     }
   },
   "customProducts": [
+    {
+      "id": "hk-custom-537790",
+      "sku": "CÓD. P 14292",
+      "name": "CONJUNTO DE BLUSA E CALCINHA TERMICA",
+      "color": null,
+      "price": 70,
+      "oldPrice": 99.9,
+      "onSale": true,
+      "gender": "Feminino",
+      "category": "Moda Praia",
+      "brand": "BOCA GRANDE",
+      "season": "Verão",
+      "ageGroup": "4-a-10",
+      "ageLabel": "Tam. 2 ao 8",
+      "sizes": [
+        "2",
+        "8"
+      ],
+      "registeredSizes": [
+        "2",
+        "8"
+      ],
+      "badge": "Novo",
+      "featured": true,
+      "images": [
+        "https://raw.githubusercontent.com/felipesfs7/happy-kids-moda-infantil/main/assets/uploads/hk-1796668521860-841.jpg"
+      ],
+      "description": "Peça especial da coleção Happy Kids Moda Infantil, unindo conforto, liberdade de movimento e muito estilo.",
+      "fabric": "Tecido selecionado de toque macio e alta durabilidade.",
+      "washing": [
+        "Lavar com cores similares e sabão neutro",
+        "Não utilizar alvejantes com cloro",
+        "Secar à sombra"
+      ],
+      "createdAt": "2026-12-07"
+    },
     {
       "id": "hk-custom-194272",
       "sku": "CÓD. P 14291 E",
