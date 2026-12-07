@@ -1,11 +1,47 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-07T16:29:01.135Z",
+  "updatedAt": "2026-12-07T16:30:26.060Z",
   "soldOutIds": [
     "hk-custom-881125"
   ],
   "productOverrides": {},
   "customProducts": [
+    {
+      "id": "hk-custom-026060",
+      "sku": "CÓD. 130",
+      "name": "CONJUNTO BLUSA DE TECIDO E ESTAMPADO COM DETALHE EM RENDA E SHORT DE TECIDO",
+      "color": null,
+      "price": 349.9,
+      "oldPrice": null,
+      "onSale": false,
+      "gender": "Feminino",
+      "category": "Conjuntos",
+      "brand": "PAKITA",
+      "season": "Verão",
+      "ageGroup": "4-a-10",
+      "ageLabel": "Tam. 10 ao 12",
+      "sizes": [
+        "10",
+        "12"
+      ],
+      "registeredSizes": [
+        "10",
+        "12"
+      ],
+      "badge": "Novo",
+      "featured": true,
+      "images": [
+        "https://raw.githubusercontent.com/felipesfs7/happy-kids-moda-infantil/main/assets/uploads/hk-1796660953687-593.jpg"
+      ],
+      "description": "Peça especial da coleção Happy Kids Moda Infantil, unindo conforto, liberdade de movimento e muito estilo.",
+      "fabric": "Tecido selecionado de toque macio e alta durabilidade.",
+      "washing": [
+        "Lavar com cores similares e sabão neutro",
+        "Não utilizar alvejantes com cloro",
+        "Secar à sombra"
+      ],
+      "createdAt": "2026-12-07"
+    },
     {
       "id": "hk-custom-941134",
       "sku": "CÓD. 134",
