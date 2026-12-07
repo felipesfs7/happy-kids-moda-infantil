@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-07T18:24:01.784Z",
+  "updatedAt": "2026-12-07T18:25:00.200Z",
   "soldOutIds": [
     "hk-custom-881125"
   ],
@@ -19,6 +19,40 @@
     }
   },
   "customProducts": [
+    {
+      "id": "hk-custom-900197",
+      "sku": "CÓD. P 14291 T",
+      "name": "CONJUNTO DE CROOPED TERMICO",
+      "color": null,
+      "price": 63,
+      "oldPrice": 89.9,
+      "onSale": true,
+      "gender": "Feminino",
+      "category": "Moda Praia",
+      "brand": "BICHO BAGUNÇA",
+      "season": "Verão",
+      "ageGroup": "4-a-10",
+      "ageLabel": "Tam. 12",
+      "sizes": [
+        "12"
+      ],
+      "registeredSizes": [
+        "12"
+      ],
+      "badge": "Novo",
+      "featured": true,
+      "images": [
+        "https://raw.githubusercontent.com/felipesfs7/happy-kids-moda-infantil/main/assets/uploads/hk-1796667897878-814.jpg"
+      ],
+      "description": "Peça especial da coleção Happy Kids Moda Infantil, unindo conforto, liberdade de movimento e muito estilo.",
+      "fabric": "Tecido selecionado de toque macio e alta durabilidade.",
+      "washing": [
+        "Lavar com cores similares e sabão neutro",
+        "Não utilizar alvejantes com cloro",
+        "Secar à sombra"
+      ],
+      "createdAt": "2026-12-07"
+    },
     {
       "id": "hk-custom-384042",
       "sku": "CÓD. P 14291 A",
