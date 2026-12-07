@@ -1,11 +1,49 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-07T16:32:35.260Z",
+  "updatedAt": "2026-12-07T16:34:05.892Z",
   "soldOutIds": [
     "hk-custom-881125"
   ],
   "productOverrides": {},
   "customProducts": [
+    {
+      "id": "hk-custom-245891",
+      "sku": "CÓD. 133",
+      "name": "CONJUNTO BLUSA E SHORT DE RENDA COM FORRO",
+      "color": null,
+      "price": 289.9,
+      "oldPrice": null,
+      "onSale": false,
+      "gender": "Feminino",
+      "category": "Conjuntos",
+      "brand": "PAKITA",
+      "season": "Verão",
+      "ageGroup": "4-a-10",
+      "ageLabel": "Tam. 8 ao 14",
+      "sizes": [
+        "8",
+        "10",
+        "14"
+      ],
+      "registeredSizes": [
+        "8",
+        "10",
+        "14"
+      ],
+      "badge": "Novo",
+      "featured": true,
+      "images": [
+        "https://raw.githubusercontent.com/felipesfs7/happy-kids-moda-infantil/main/assets/uploads/hk-1796661242935-660.jpg"
+      ],
+      "description": "Peça especial da coleção Happy Kids Moda Infantil, unindo conforto, liberdade de movimento e muito estilo.",
+      "fabric": "Tecido selecionado de toque macio e alta durabilidade.",
+      "washing": [
+        "Lavar com cores similares e sabão neutro",
+        "Não utilizar alvejantes com cloro",
+        "Secar à sombra"
+      ],
+      "createdAt": "2026-12-07"
+    },
     {
       "id": "hk-custom-155259",
       "sku": "CÓD. 128",
