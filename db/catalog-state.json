@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-07T17:59:20.044Z",
+  "updatedAt": "2026-12-07T18:00:48.212Z",
   "soldOutIds": [
     "hk-custom-881125"
   ],
@@ -13,6 +13,40 @@
     }
   },
   "customProducts": [
+    {
+      "id": "hk-custom-448210",
+      "sku": "CÓD. P 14291 D",
+      "name": "CONJUNTO DE CROOPED TERMICO",
+      "color": null,
+      "price": 63,
+      "oldPrice": 89.9,
+      "onSale": true,
+      "gender": "Feminino",
+      "category": "Moda Praia",
+      "brand": "BOCA GRANDE",
+      "season": "Verão",
+      "ageGroup": "bebe",
+      "ageLabel": "Tam. 8",
+      "sizes": [
+        "8"
+      ],
+      "registeredSizes": [
+        "8"
+      ],
+      "badge": "Novo",
+      "featured": true,
+      "images": [
+        "https://raw.githubusercontent.com/felipesfs7/happy-kids-moda-infantil/main/assets/uploads/hk-1796666438692-155.jpg"
+      ],
+      "description": "Peça especial da coleção Happy Kids Moda Infantil, unindo conforto, liberdade de movimento e muito estilo.",
+      "fabric": "Tecido selecionado de toque macio e alta durabilidade.",
+      "washing": [
+        "Lavar com cores similares e sabão neutro",
+        "Não utilizar alvejantes com cloro",
+        "Secar à sombra"
+      ],
+      "createdAt": "2026-12-07"
+    },
     {
       "id": "hk-custom-067370",
       "sku": "CÓD. P 18385",
