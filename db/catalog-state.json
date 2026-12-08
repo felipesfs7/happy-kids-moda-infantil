@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-08T14:24:19.336Z",
+  "updatedAt": "2026-12-08T14:25:34.299Z",
   "soldOutIds": [
     "hk-custom-881125"
   ],
@@ -34,6 +34,42 @@
     }
   },
   "customProducts": [
+    {
+      "id": "hk-custom-934299",
+      "sku": "CÓD. P 14297 E",
+      "name": "MAIÔ DE ALCINHA COM PROTEÇÃO UV50+",
+      "color": null,
+      "price": 45.9,
+      "oldPrice": 64.9,
+      "onSale": true,
+      "gender": "Feminino",
+      "category": "Moda Praia",
+      "brand": "BOCA GRANDE",
+      "season": "Verão",
+      "ageGroup": "1-a-3",
+      "ageLabel": "Tam. 1 ao 2",
+      "sizes": [
+        "1",
+        "2"
+      ],
+      "registeredSizes": [
+        "1",
+        "2"
+      ],
+      "badge": "Novo",
+      "featured": true,
+      "images": [
+        "https://raw.githubusercontent.com/felipesfs7/happy-kids-moda-infantil/main/assets/uploads/hk-1796739889890-483.jpg"
+      ],
+      "description": "Peça especial da coleção Happy Kids Moda Infantil, unindo conforto, liberdade de movimento e muito estilo.",
+      "fabric": "Tecido selecionado de toque macio e alta durabilidade.",
+      "washing": [
+        "Lavar com cores similares e sabão neutro",
+        "Não utilizar alvejantes com cloro",
+        "Secar à sombra"
+      ],
+      "createdAt": "2026-12-08"
+    },
     {
       "id": "hk-custom-859331",
       "sku": "CÓD. P 14297 F",
