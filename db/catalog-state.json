@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-08T12:16:24.723Z",
+  "updatedAt": "2026-12-08T12:16:36.913Z",
   "soldOutIds": [
     "hk-custom-881125"
   ],
@@ -407,7 +407,7 @@
       "sku": "CÓD. P 18385 V",
       "name": "BLUSA DE PISCINA TERMICA",
       "color": "VERDE",
-      "price": 35,
+      "price": 34.9,
       "oldPrice": 49.9,
       "onSale": true,
       "gender": "Feminino",
