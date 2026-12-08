@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-08T14:02:53.369Z",
+  "updatedAt": "2026-12-08T14:03:07.607Z",
   "soldOutIds": [
     "hk-custom-881125"
   ],
@@ -69,12 +69,12 @@
       "brand": "BOCA GRANDE",
       "season": "Verão",
       "ageGroup": "1-a-3",
-      "ageLabel": "Tam. 3",
+      "ageLabel": "Tam. 1",
       "sizes": [
-        "3"
+        "1"
       ],
       "registeredSizes": [
-        "3"
+        "1"
       ],
       "badge": "Novo",
       "featured": false,
