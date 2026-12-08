@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-08T15:08:59.853Z",
+  "updatedAt": "2026-12-08T15:09:03.515Z",
   "soldOutIds": [
     "hk-custom-881125"
   ],
@@ -63,6 +63,9 @@
       "featured": false
     },
     "hk-custom-139038": {
+      "featured": false
+    },
+    "hk-custom-083316": {
       "featured": false
     }
   },
