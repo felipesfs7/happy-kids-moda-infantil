@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-08T12:15:29.166Z",
+  "updatedAt": "2026-12-08T12:15:44.991Z",
   "soldOutIds": [
     "hk-custom-881125"
   ],
@@ -67,7 +67,7 @@
       "sku": "CÓD. P 14292",
       "name": "CONJUNTO DE BLUSA E CALCINHA TERMICA",
       "color": null,
-      "price": 70,
+      "price": 69.9,
       "oldPrice": 99.9,
       "onSale": true,
       "gender": "Feminino",
