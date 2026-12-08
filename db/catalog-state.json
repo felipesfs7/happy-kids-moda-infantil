@@ -1,13 +1,10 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-08T11:45:37.658Z",
+  "updatedAt": "2026-12-08T12:08:10.173Z",
   "soldOutIds": [
     "hk-custom-881125"
   ],
   "productOverrides": {
-    "hk-custom-067370": {
-      "featured": false
-    },
     "hk-custom-011763": {
       "featured": false
     },
@@ -348,7 +345,7 @@
     },
     {
       "id": "hk-custom-067370",
-      "sku": "CÓD. P 18385",
+      "sku": "CÓD. P 18385 R",
       "name": "BLUSA DE PISCINA TERMICA",
       "color": "ROSA",
       "price": 35,
@@ -367,7 +364,7 @@
         "1"
       ],
       "badge": "Novo",
-      "featured": true,
+      "featured": false,
       "images": [
         "https://raw.githubusercontent.com/felipesfs7/happy-kids-moda-infantil/main/assets/uploads/hk-1796663022237-749.jpg"
       ],
