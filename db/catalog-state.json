@@ -1,13 +1,10 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-08T12:17:22.952Z",
+  "updatedAt": "2026-12-08T12:17:33.457Z",
   "soldOutIds": [
     "hk-custom-881125"
   ],
   "productOverrides": {
-    "hk-custom-384042": {
-      "featured": false
-    },
     "hk-custom-448210": {
       "featured": false
     },
@@ -295,7 +292,7 @@
       "sku": "CÓD. P 14291 A",
       "name": "CONJUNTO DE CROOPED TERMICO",
       "color": null,
-      "price": 63,
+      "price": 62.9,
       "oldPrice": 89.9,
       "onSale": true,
       "gender": "Feminino",
@@ -315,7 +312,7 @@
         "10"
       ],
       "badge": "Novo",
-      "featured": true,
+      "featured": false,
       "images": [
         "https://raw.githubusercontent.com/felipesfs7/happy-kids-moda-infantil/main/assets/uploads/hk-1796667326414-248.jpg"
       ],
