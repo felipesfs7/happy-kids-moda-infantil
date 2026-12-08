@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-08T15:04:21.754Z",
+  "updatedAt": "2026-12-08T15:04:58.649Z",
   "soldOutIds": [
     "hk-custom-881125"
   ],
@@ -40,6 +40,40 @@
     }
   },
   "customProducts": [
+    {
+      "id": "hk-custom-298648",
+      "sku": "CÓD. P 14293 MC",
+      "name": "BIQUINI DE ALCINHA COM PROTEÇÃO UV50+",
+      "color": null,
+      "price": 48.9,
+      "oldPrice": 69.9,
+      "onSale": true,
+      "gender": "Feminino",
+      "category": "Moda Praia",
+      "brand": "BOCA GRANDE",
+      "season": "Verão",
+      "ageGroup": "1-a-3",
+      "ageLabel": "Tam. 3",
+      "sizes": [
+        "3"
+      ],
+      "registeredSizes": [
+        "3"
+      ],
+      "badge": "Novo",
+      "featured": true,
+      "images": [
+        "https://raw.githubusercontent.com/felipesfs7/happy-kids-moda-infantil/main/assets/uploads/hk-1796742271494-272.jpg"
+      ],
+      "description": "Peça especial da coleção Happy Kids Moda Infantil, unindo conforto, liberdade de movimento e muito estilo.",
+      "fabric": "Tecido selecionado de toque macio e alta durabilidade.",
+      "washing": [
+        "Lavar com cores similares e sabão neutro",
+        "Não utilizar alvejantes com cloro",
+        "Secar à sombra"
+      ],
+      "createdAt": "2026-12-08"
+    },
     {
       "id": "hk-custom-261754",
       "sku": "CÓD. P 14293 S",
