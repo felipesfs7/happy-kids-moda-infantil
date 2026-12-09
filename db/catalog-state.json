@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-09T16:57:40.080Z",
+  "updatedAt": "2026-12-09T16:59:37.308Z",
   "soldOutIds": [
     "hk-custom-881125"
   ],
@@ -2017,7 +2017,6 @@
       "ageGroup": "bebe",
       "ageLabel": "Tam. P ao M",
       "sizes": [
-        "P",
         "M"
       ],
       "registeredSizes": [
