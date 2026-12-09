@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-09T20:40:31.143Z",
+  "updatedAt": "2026-12-09T20:40:37.045Z",
   "soldOutIds": [
     "hk-custom-881125"
   ],
@@ -19678,24 +19678,6 @@
       "bgClass": "from-[#FDF0F6] via-[#FFF8FA] to-[#FEFBEA]",
       "accentColor": "#F38230",
       "image": "https://raw.githubusercontent.com/felipesfs7/happy-kids-moda-infantil/main/assets/uploads/hk-1792862873594-979.jpg",
-      "floatingTag": "Coleção Oficial Happy Kids",
-      "floatingPrice": "Parcelamento em até 10x Sem Juros"
-    },
-    {
-      "id": "banner-1792862803863",
-      "badge": "NOVA COLEÇÃO HAPPY KIDS • MODA INFANTIL",
-      "title": "Coleções de roupas infantis cheias de estilo, conforto e alegria!",
-      "subtitle": "Confira nosso catálogo oficial atualizado com conjuntos, vestidos, blusas, pijamas e linha bebê. Enviamos de Santa Fé do Sul - SP para todo o Brasil em até 10x sem juros!",
-      "ctaPrimary": "Ver Catálogo Completo",
-      "ctaSecondary": "Chamar no WhatsApp",
-      "filterPreset": {
-        "gender": "todos",
-        "ageGroup": "todos",
-        "category": "todos"
-      },
-      "bgClass": "from-[#FDF0F6] via-[#FFF8FA] to-[#FEFBEA]",
-      "accentColor": "#F38230",
-      "image": "https://raw.githubusercontent.com/felipesfs7/happy-kids-moda-infantil/main/assets/uploads/hk-opt-banner-04.jpg",
       "floatingTag": "Coleção Oficial Happy Kids",
       "floatingPrice": "Parcelamento em até 10x Sem Juros"
     },
