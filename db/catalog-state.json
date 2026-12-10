@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-10T17:13:48.720Z",
+  "updatedAt": "2026-12-10T17:14:45.401Z",
   "soldOutIds": [
     "hk-custom-881125"
   ],
@@ -73,6 +73,42 @@
     }
   },
   "customProducts": [
+    {
+      "id": "hk-custom-885400",
+      "sku": "CÓD. 145",
+      "name": "CONJUNTO BODY SUEDINE SHORT ESTAMPADO",
+      "color": "SALMÃO",
+      "price": 112.9,
+      "oldPrice": null,
+      "onSale": false,
+      "gender": "Feminino",
+      "category": "Conjuntos",
+      "brand": "IAZE",
+      "season": "Verão",
+      "ageGroup": "bebe",
+      "ageLabel": "Tam. P ao G",
+      "sizes": [
+        "P",
+        "G"
+      ],
+      "registeredSizes": [
+        "P",
+        "G"
+      ],
+      "badge": "Novo",
+      "featured": true,
+      "images": [
+        "https://raw.githubusercontent.com/felipesfs7/happy-kids-moda-infantil/main/assets/uploads/hk-1796922881425-516.jpg"
+      ],
+      "description": "Peça especial da coleção Happy Kids Moda Infantil, unindo conforto, liberdade de movimento e muito estilo.",
+      "fabric": "Tecido selecionado de toque macio e alta durabilidade.",
+      "washing": [
+        "Lavar com cores similares e sabão neutro",
+        "Não utilizar alvejantes com cloro",
+        "Secar à sombra"
+      ],
+      "createdAt": "2026-12-10"
+    },
     {
       "id": "hk-custom-828719",
       "sku": "CÓD. 145",
