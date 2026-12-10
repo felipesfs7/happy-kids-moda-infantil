@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-10T17:09:54.278Z",
+  "updatedAt": "2026-12-10T17:11:11.729Z",
   "soldOutIds": [
     "hk-custom-881125"
   ],
@@ -73,6 +73,42 @@
     }
   },
   "customProducts": [
+    {
+      "id": "hk-custom-671727",
+      "sku": "CÓD. 143",
+      "name": "VESTIDO COM CALCINHA MALHA ESTAMPADA",
+      "color": "ROSA",
+      "price": 99.9,
+      "oldPrice": null,
+      "onSale": false,
+      "gender": "Feminino",
+      "category": "Vestidos",
+      "brand": "IAZE",
+      "season": "Verão",
+      "ageGroup": "bebe",
+      "ageLabel": "Tam. P ao G",
+      "sizes": [
+        "P",
+        "G"
+      ],
+      "registeredSizes": [
+        "P",
+        "G"
+      ],
+      "badge": "Novo",
+      "featured": true,
+      "images": [
+        "https://raw.githubusercontent.com/felipesfs7/happy-kids-moda-infantil/main/assets/uploads/hk-1796922616089-485.jpg"
+      ],
+      "description": "Peça especial da coleção Happy Kids Moda Infantil, unindo conforto, liberdade de movimento e muito estilo.",
+      "fabric": "Tecido selecionado de toque macio e alta durabilidade.",
+      "washing": [
+        "Lavar com cores similares e sabão neutro",
+        "Não utilizar alvejantes com cloro",
+        "Secar à sombra"
+      ],
+      "createdAt": "2026-12-10"
+    },
     {
       "id": "hk-custom-594277",
       "sku": "CÓD. 137",
