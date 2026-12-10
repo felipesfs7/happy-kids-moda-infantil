@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-10T17:17:34.428Z",
+  "updatedAt": "2026-12-10T18:36:26.979Z",
   "soldOutIds": [
     "hk-custom-881125"
   ],
@@ -73,6 +73,40 @@
     }
   },
   "customProducts": [
+    {
+      "id": "hk-custom-786937",
+      "sku": "CÓD. P 16442 C",
+      "name": "BLUSA DE PROTEÇÃO SOLAR UV50+",
+      "color": null,
+      "price": 34.9,
+      "oldPrice": 49.9,
+      "onSale": true,
+      "gender": "Masculino",
+      "category": "Moda Praia",
+      "brand": "BICHO BAGUNÇA",
+      "season": "Verão",
+      "ageGroup": "1-a-3",
+      "ageLabel": "Tam. 2",
+      "sizes": [
+        "2"
+      ],
+      "registeredSizes": [
+        "2"
+      ],
+      "badge": "Novo",
+      "featured": true,
+      "images": [
+        "https://raw.githubusercontent.com/felipesfs7/happy-kids-moda-infantil/main/assets/uploads/hk-1796927783710-462.jpg"
+      ],
+      "description": "Peça especial da coleção Happy Kids Moda Infantil, unindo conforto, liberdade de movimento e muito estilo.",
+      "fabric": "Tecido selecionado de toque macio e alta durabilidade.",
+      "washing": [
+        "Lavar com cores similares e sabão neutro",
+        "Não utilizar alvejantes com cloro",
+        "Secar à sombra"
+      ],
+      "createdAt": "2026-12-10"
+    },
     {
       "id": "hk-custom-054427",
       "sku": "CÓD. 153",
