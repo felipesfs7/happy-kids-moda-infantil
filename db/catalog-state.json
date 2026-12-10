@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-10T19:17:36.337Z",
+  "updatedAt": "2026-12-10T19:18:14.022Z",
   "soldOutIds": [
     "hk-custom-881125"
   ],
@@ -112,9 +112,9 @@
       "sku": "CÓD. P 14293",
       "name": "BIQUINI INFANTIL",
       "color": null,
-      "price": 69.9,
-      "oldPrice": null,
-      "onSale": false,
+      "price": 48.9,
+      "oldPrice": 69.9,
+      "onSale": true,
       "gender": "Feminino",
       "category": "Moda Praia",
       "brand": "HAPPY KIDS",
