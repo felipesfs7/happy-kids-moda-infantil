@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-10T17:09:16.446Z",
+  "updatedAt": "2026-12-10T17:09:54.278Z",
   "soldOutIds": [
     "hk-custom-881125"
   ],
@@ -73,6 +73,42 @@
     }
   },
   "customProducts": [
+    {
+      "id": "hk-custom-594277",
+      "sku": "CÓD. 137",
+      "name": "CONJUNTO BODY SUEDINE BERMUDA ESTAMPADA",
+      "color": "LARANJA",
+      "price": 99.9,
+      "oldPrice": null,
+      "onSale": false,
+      "gender": "Masculino",
+      "category": "Conjuntos",
+      "brand": "IAZE",
+      "season": "Verão",
+      "ageGroup": "bebe",
+      "ageLabel": "Tam. P ao G",
+      "sizes": [
+        "P",
+        "G"
+      ],
+      "registeredSizes": [
+        "P",
+        "G"
+      ],
+      "badge": "Novo",
+      "featured": true,
+      "images": [
+        "https://raw.githubusercontent.com/felipesfs7/happy-kids-moda-infantil/main/assets/uploads/hk-1796922565372-119.jpg"
+      ],
+      "description": "Peça especial da coleção Happy Kids Moda Infantil, unindo conforto, liberdade de movimento e muito estilo.",
+      "fabric": "Tecido selecionado de toque macio e alta durabilidade.",
+      "washing": [
+        "Lavar com cores similares e sabão neutro",
+        "Não utilizar alvejantes com cloro",
+        "Secar à sombra"
+      ],
+      "createdAt": "2026-12-10"
+    },
     {
       "id": "hk-custom-556445",
       "sku": "CÓD. 137",
