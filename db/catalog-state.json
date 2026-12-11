@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-11T16:49:41.734Z",
+  "updatedAt": "2026-12-11T16:50:25.379Z",
   "soldOutIds": [
     "hk-custom-881125"
   ],
@@ -109,6 +109,40 @@
     }
   },
   "customProducts": [
+    {
+      "id": "hk-custom-825379",
+      "sku": "CÓD. P 8522 P",
+      "name": "BLUSA DE PROTEÇÃO SOLAR UV50+",
+      "color": null,
+      "price": 34.9,
+      "oldPrice": 49.9,
+      "onSale": true,
+      "gender": "Feminino",
+      "category": "Moda Praia",
+      "brand": "BOCA GRANDE",
+      "season": "Verão",
+      "ageGroup": "1-a-3",
+      "ageLabel": "Tam. 2",
+      "sizes": [
+        "2"
+      ],
+      "registeredSizes": [
+        "2"
+      ],
+      "badge": "Novo",
+      "featured": true,
+      "images": [
+        "https://raw.githubusercontent.com/felipesfs7/happy-kids-moda-infantil/main/assets/uploads/hk-1797007823570-128.jpg"
+      ],
+      "description": "Peça especial da coleção Happy Kids Moda Infantil, unindo conforto, liberdade de movimento e muito estilo.",
+      "fabric": "Tecido selecionado de toque macio e alta durabilidade.",
+      "washing": [
+        "Lavar com cores similares e sabão neutro",
+        "Não utilizar alvejantes com cloro",
+        "Secar à sombra"
+      ],
+      "createdAt": "2026-12-11"
+    },
     {
       "id": "hk-custom-781732",
       "sku": "CÓD. P 8522 A",
