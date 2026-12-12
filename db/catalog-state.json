@@ -1,10 +1,11 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-12T16:54:23.663Z",
+  "updatedAt": "2026-12-12T16:54:45.199Z",
   "soldOutIds": [
     "hk-custom-881125",
     "hk-custom-640034",
-    "hk-custom-632299"
+    "hk-custom-632299",
+    "hk-custom-959851"
   ],
   "productOverrides": {
     "hk-custom-129165": {
@@ -10188,9 +10189,7 @@
       "season": "Verão",
       "ageGroup": "1-a-3",
       "ageLabel": "Tam. 3",
-      "sizes": [
-        "3"
-      ],
+      "sizes": [],
       "registeredSizes": [
         "3"
       ],
