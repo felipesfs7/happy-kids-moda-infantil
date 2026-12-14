@@ -8,7 +8,7 @@
       "main": true
     }
   },
-  "ignoreCommand": "git diff --quiet HEAD^ HEAD -- index.html css/ js/ assets/ vercel.json",
+  "ignoreCommand": "git diff --quiet HEAD^ HEAD -- index.html css/ js/ assets/ api/ vercel.json",
   "headers": [
     {
       "source": "/assets/(.*)",

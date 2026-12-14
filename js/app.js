@@ -119,7 +119,14 @@ const AppState = {
     uploadedImageDataUrl: "",
     uploadedBannerDataUrl: "",
     pendingImageUploadPromise: null,
-    pendingBannerUploadPromise: null
+    pendingBannerUploadPromise: null,
+    analytics: {
+      loading: false,
+      error: null,
+      data: null,
+      chartMode: "days",
+      lastFetchedAt: 0
+    }
   }
 };
 
@@ -129,6 +136,7 @@ const AppState = {
 
 function initApp() {
   loadLocalCache();
+  initNavHistory();
   rebuildCatalogFromState();
   renderAll();
   startHeroCarousel();
@@ -949,11 +957,12 @@ function checkDeepLinkProduct() {
   if (hasHandledInitialDeepLink) return;
   try {
     const params = new URLSearchParams(window.location.search);
-    const prodId = params.get("produto");
+    const prodId = params.get("produto") || (typeof NavHistory !== "undefined" ? NavHistory.pendingDeepLinkId : null);
     if (prodId && AppState.allProducts.length > 0) {
       const target = AppState.products.find((p) => p.id === prodId) || AppState.allProducts.find((p) => p.id === prodId);
       if (target) {
         hasHandledInitialDeepLink = true;
+        if (typeof NavHistory !== "undefined") NavHistory.pendingDeepLinkId = null;
         openProductDetail(target.id);
       }
     }
@@ -1420,16 +1429,158 @@ function renderQuickCodeManager() {
    5. Navegação SPA entre Páginas e Filtros Rápidos
    ========================================================================== */
 
+/* --------------------------------------------------------------------------
+   Histórico do navegador (botão "voltar" do celular / navegador)
+   Cada tela do site (home, catálogo, produto...) vira uma entrada no histórico,
+   então voltar retorna à tela anterior em vez de sair do site.
+   -------------------------------------------------------------------------- */
+const NavHistory = { restoring: false, scrollTimer: null, pendingDeepLinkId: null };
+const NAV_VIEWS = ["home", "catalog", "product", "about", "contact", "admin"];
+
+function getNavUrl(view, productId) {
+  const base = window.location.pathname;
+  if (view === "product" && productId) return `${base}?produto=${encodeURIComponent(productId)}`;
+  return base;
+}
+
+function buildNavState(extra = {}) {
+  const view = AppState.currentView;
+  return {
+    hk: 1,
+    view,
+    filters: { ...AppState.filters },
+    productId: view === "product" ? AppState.activeProduct.id : null,
+    from: null,
+    scrollY: 0,
+    ...extra
+  };
+}
+
+function syncHistoryState() {
+  if (NavHistory.restoring || !window.history || !window.history.replaceState) return;
+  const prev = window.history.state && window.history.state.hk ? window.history.state : {};
+  try {
+    const next = buildNavState({ from: prev.from || null, scrollY: prev.scrollY || 0 });
+    window.history.replaceState(next, "", getNavUrl(next.view, next.productId));
+  } catch (e) {}
+}
+
+function saveScrollToHistory() {
+  if (NavHistory.restoring || !window.history || !window.history.replaceState) return;
+  const st = window.history.state;
+  if (!st || !st.hk) return;
+  try {
+    window.history.replaceState({ ...st, scrollY: window.scrollY || 0 }, "");
+  } catch (e) {}
+}
+
+function pushHistoryEntry(prevView) {
+  if (!window.history || !window.history.pushState) return;
+  try {
+    const state = buildNavState({ from: prevView || null });
+    window.history.pushState(state, "", getNavUrl(state.view, state.productId));
+  } catch (e) {}
+}
+
+function initNavHistory() {
+  if (!window.history) return;
+  try {
+    const initialParams = new URLSearchParams(window.location.search);
+    const deepId = initialParams.get("produto");
+    if (deepId) {
+      NavHistory.pendingDeepLinkId = deepId;
+    }
+    if ("scrollRestoration" in window.history) window.history.scrollRestoration = "manual";
+    // Entrada base do histórico = Início (remove ?produto= da URL; o produto vira uma entrada própria)
+    window.history.replaceState(buildNavState(), "", getNavUrl("home"));
+  } catch (e) {}
+
+  window.addEventListener("popstate", handleNavPopState);
+  window.addEventListener(
+    "scroll",
+    () => {
+      clearTimeout(NavHistory.scrollTimer);
+      NavHistory.scrollTimer = setTimeout(saveScrollToHistory, 250);
+    },
+    { passive: true }
+  );
+}
+
+function handleNavPopState(event) {
+  const st = event.state;
+  if (!st || !st.hk) return;
+
+  NavHistory.restoring = true;
+  try {
+    let view = NAV_VIEWS.includes(st.view) ? st.view : "home";
+    if (view === "admin" && !AppState.admin.isAuthenticated) view = "home";
+
+    if (st.filters) AppState.filters = { ...AppState.filters, ...st.filters };
+
+    if (view === "product") {
+      const product =
+        AppState.products.find((p) => p.id === st.productId) ||
+        AppState.allProducts.find((p) => p.id === st.productId);
+      if (product) {
+        AppState.activeProduct = {
+          id: product.id,
+          selectedSize: product.sizes && product.sizes.length > 0 ? product.sizes[0] : null,
+          selectedImageIndex: 0,
+          quantity: 1,
+          activeTab: "descricao"
+        };
+      } else {
+        view = "catalog";
+      }
+    }
+
+    navigateTo(view, { fromHistory: true, scrollY: st.scrollY || 0 });
+  } finally {
+    NavHistory.restoring = false;
+  }
+}
+
+// Botão "Voltar ao Catálogo": volta no histórico quando veio do catálogo (mantém filtros e posição)
+function goBackToCatalog() {
+  const st = window.history && window.history.state;
+  if (st && st.hk && st.from === "catalog") {
+    window.history.back();
+  } else {
+    navigateTo("catalog");
+  }
+}
+
 function navigateTo(viewName, options = {}) {
   if (viewName === "admin" && !AppState.admin.isAuthenticated) {
     openAdminPasswordModal();
     return;
   }
 
+  const prevView = AppState.currentView;
+  const fromHistory = Boolean(options.fromHistory);
+
+  if (!fromHistory) saveScrollToHistory();
+
   AppState.currentView = viewName;
   trackVercelEvent("view_changed", { view: viewName });
 
-  const views = ["home", "catalog", "product", "about", "contact", "admin"];
+  // Registra a nova tela no histórico (antes de renderizar, para o estado ficar na entrada certa)
+  if (!fromHistory) {
+    const cur = window.history && window.history.state;
+    const sameEntry =
+      cur &&
+      cur.hk &&
+      cur.view === viewName &&
+      viewName !== "product" &&
+      JSON.stringify(cur.filters || {}) === JSON.stringify(AppState.filters);
+    if (!sameEntry) {
+      pushHistoryEntry(prevView);
+    } else {
+      syncHistoryState();
+    }
+  }
+
+  const views = NAV_VIEWS;
   views.forEach((v) => {
     const el = document.getElementById(`view-${v}`);
     if (el) {
@@ -1455,7 +1606,12 @@ function navigateTo(viewName, options = {}) {
     renderAdminView();
   }
 
-  if (!options.keepScroll) {
+  if (fromHistory) {
+    const y = options.scrollY || 0;
+    window.scrollTo({ top: y, behavior: "auto" });
+    requestAnimationFrame(() => window.scrollTo({ top: y, behavior: "auto" }));
+    setTimeout(() => window.scrollTo({ top: y, behavior: "auto" }), 150);
+  } else if (!options.keepScroll) {
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 }
@@ -1837,6 +1993,8 @@ function getProductColorOrVariant(product, allSisterVariants = null) {
 
 function getProductVariants(product, productList = AppState.products) {
   if (!product) return [];
+  // Agrupamento por cor desativado: cada item é exibido separadamente
+  if (!STORE_CONFIG.groupColorVariants) return [product];
   const norm = normalizeSku(product.sku);
   if (!norm) return [product];
 
@@ -1847,6 +2005,10 @@ function getProductVariants(product, productList = AppState.products) {
 
 function groupProductsBySku(productsList) {
   if (!Array.isArray(productsList)) return [];
+  // Agrupamento por cor desativado: cada item é exibido separadamente
+  if (!STORE_CONFIG.groupColorVariants) {
+    return productsList.map((product) => ({ ...product, variants: [product] }));
+  }
   const groups = new Map();
   const result = [];
 
@@ -1900,11 +2062,8 @@ function switchProductColorVariant(variantId) {
 
   renderProductDetailView();
 
-  if (window.history && window.history.replaceState) {
-    const url = new URL(window.location.href);
-    url.searchParams.set("produto", variant.id);
-    window.history.replaceState(null, "", url.toString());
-  }
+  // Mantém a entrada atual do histórico apontando para a cor escolhida (sem criar nova entrada)
+  syncHistoryState();
 
   if (navigator.vibrate) {
     try { navigator.vibrate(15); } catch (e) {}
@@ -2113,6 +2272,8 @@ function createProductCardHTML(product) {
                 </div>
               </div>
             `
+              : (product.color && String(product.color).trim() && !["padrão", "padrao", "única", "unica"].includes(String(product.color).trim().toLowerCase()))
+              ? `<p class="text-[11px] font-semibold text-slate-500 mb-3">Cor: <span class="text-slate-700">${String(product.color).trim()}</span></p>`
               : ""
           }
 
@@ -2452,6 +2613,7 @@ function setCatalogFilter(key, value) {
   renderCatalogFiltersUI();
   renderCatalogView();
   updateActiveNavLinks();
+  if (AppState.currentView === "catalog") syncHistoryState();
 }
 
 function resetCatalogFilters() {
@@ -2474,6 +2636,7 @@ function resetCatalogFilters() {
   renderCatalogFiltersUI();
   renderCatalogView();
   updateActiveNavLinks();
+  if (AppState.currentView === "catalog") syncHistoryState();
 }
 
 function toggleCatalogPromoFilter() {
@@ -2481,6 +2644,7 @@ function toggleCatalogPromoFilter() {
   renderCatalogFiltersUI();
   renderCatalogView();
   updateActiveNavLinks();
+  if (AppState.currentView === "catalog") syncHistoryState();
 }
 
 function getFilteredAndSortedProducts() {
@@ -2724,7 +2888,10 @@ function renderCatalogView() {
   const groupedResults = groupProductsBySku(results);
   const countEl = document.getElementById("catalog-results-count");
   if (countEl) {
-    countEl.textContent = `${groupedResults.length} ${groupedResults.length === 1 ? "modelo disponível" : "modelos disponíveis"}`;
+    const noun = STORE_CONFIG.groupColorVariants
+      ? (groupedResults.length === 1 ? "modelo disponível" : "modelos disponíveis")
+      : (groupedResults.length === 1 ? "peça disponível" : "peças disponíveis");
+    countEl.textContent = `${groupedResults.length} ${noun}`;
   }
 
   const grid = document.getElementById("catalog-products-grid");
@@ -2850,7 +3017,7 @@ function renderProductDetailView() {
     .filter(
       (p) =>
         p.id !== product.id &&
-        normalizeSku(p.sku) !== normalizeSku(product.sku) &&
+        (!STORE_CONFIG.groupColorVariants || normalizeSku(p.sku) !== normalizeSku(product.sku)) &&
         (p.category === product.category || p.ageGroup === product.ageGroup)
     )
     .slice(0, 4);
@@ -2865,7 +3032,7 @@ function renderProductDetailView() {
         <i data-lucide="chevron-right" class="w-4 h-4 text-slate-400"></i>
         <span class="text-slate-800 font-semibold line-clamp-1">${product.name}</span>
       </div>
-      <button onclick="navigateTo('catalog')" class="inline-flex items-center gap-1.5 text-[#2B6EB5] font-semibold hover:underline cursor-pointer">
+      <button onclick="goBackToCatalog()" class="inline-flex items-center gap-1.5 text-[#2B6EB5] font-semibold hover:underline cursor-pointer">
         <i data-lucide="arrow-left" class="w-4 h-4"></i>
         <span>Voltar ao Catálogo</span>
       </button>
@@ -3708,6 +3875,205 @@ function renderAdminView() {
   renderAdminHeroBannersManager();
   renderQuickCodeManager();
   renderAdminProductsTable();
+  renderAdminAnalytics();
+  if (AppState.admin.isAuthenticated && !AppState.admin.analytics.loading) {
+    const ageMs = Date.now() - (AppState.admin.analytics.lastFetchedAt || 0);
+    if (!AppState.admin.analytics.data || ageMs > 60000) {
+      fetchAdminAnalytics(false);
+    }
+  }
+}
+
+function setAdminAnalyticsChartMode(mode) {
+  AppState.admin.analytics.chartMode = mode === "hours" ? "hours" : "days";
+  const btnDays = document.getElementById("admin-analytics-mode-days");
+  const btnHours = document.getElementById("admin-analytics-mode-hours");
+  if (btnDays && btnHours) {
+    const activeCls = "px-3 py-1.5 rounded-lg bg-white text-slate-900 shadow-2xs transition cursor-pointer";
+    const idleCls = "px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 transition cursor-pointer";
+    btnDays.className = AppState.admin.analytics.chartMode === "days" ? activeCls : idleCls;
+    btnHours.className = AppState.admin.analytics.chartMode === "hours" ? activeCls : idleCls;
+  }
+  renderAdminAnalytics();
+}
+
+async function fetchAdminAnalytics(forceRefresh = false) {
+  if (!AppState.admin.isAuthenticated) return;
+  if (AppState.admin.analytics.loading) return;
+  if (!forceRefresh && AppState.admin.analytics.data && Date.now() - AppState.admin.analytics.lastFetchedAt < 45000) {
+    renderAdminAnalytics();
+    return;
+  }
+
+  AppState.admin.analytics.loading = true;
+  AppState.admin.analytics.error = null;
+  renderAdminAnalytics();
+
+  try {
+    if (window.location.protocol === "file:") {
+      throw new Error("A leitura do Vercel Analytics funciona apenas no site publicado (https://happykidssfs.com.br).");
+    }
+
+    const res = await fetch(`/api/analytics?t=${Date.now()}`, {
+      method: "GET",
+      headers: {
+        "x-admin-password": STORE_CONFIG.adminPassword || "210845"
+      },
+      cache: "no-store"
+    });
+    const payload = await res.json().catch(() => null);
+    if (!res.ok || !payload || !payload.ok) {
+      throw new Error((payload && (payload.error || payload.detail)) || "Não foi possível carregar as visitas agora.");
+    }
+
+    AppState.admin.analytics.data = payload;
+    AppState.admin.analytics.lastFetchedAt = Date.now();
+    AppState.admin.analytics.error = null;
+  } catch (err) {
+    AppState.admin.analytics.error = (err && err.message) || "Erro ao consultar Vercel Analytics.";
+  } finally {
+    AppState.admin.analytics.loading = false;
+    renderAdminAnalytics();
+  }
+}
+
+function renderAdminAnalytics() {
+  const { loading, error, data, chartMode } = AppState.admin.analytics;
+  const updatedLabel = document.getElementById("admin-analytics-updated-label");
+  const todayVisitorsEl = document.getElementById("admin-analytics-today-visitors");
+  const todayViewsEl = document.getElementById("admin-analytics-today-views");
+  const todayDeltaEl = document.getElementById("admin-analytics-today-delta");
+  const yestVisitorsEl = document.getElementById("admin-analytics-yesterday-visitors");
+  const yestViewsEl = document.getElementById("admin-analytics-yesterday-views");
+  const d7VisitorsEl = document.getElementById("admin-analytics-7d-visitors");
+  const d7ViewsEl = document.getElementById("admin-analytics-7d-views");
+  const d30VisitorsEl = document.getElementById("admin-analytics-30d-visitors");
+  const devicesEl = document.getElementById("admin-analytics-devices-summary");
+  const chartEl = document.getElementById("admin-analytics-chart-container");
+
+  if (!updatedLabel || !chartEl) return;
+
+  if (loading && !data) {
+    updatedLabel.textContent = "Consultando movimentação real no Vercel Analytics...";
+    chartEl.innerHTML = `<div class="py-6 text-center text-xs text-slate-500">Carregando dados de visitação de hoje e dos últimos 7 dias...</div>`;
+    return;
+  }
+
+  if (error && !data) {
+    updatedLabel.textContent = "Aguardando conexão com o Vercel Analytics";
+    chartEl.innerHTML = `
+      <div class="rounded-2xl bg-amber-50 border border-amber-200 px-4 py-3 text-xs text-amber-900 flex flex-wrap items-center justify-between gap-2">
+        <span>${error}</span>
+        <button type="button" onclick="fetchAdminAnalytics(true)" class="px-3 py-1 rounded-lg bg-amber-600 text-white font-heading font-bold cursor-pointer">
+          Tentar novamente
+        </button>
+      </div>
+    `;
+    return;
+  }
+
+  if (!data) return;
+
+  const todayV = Number(data.today && data.today.visitors) || 0;
+  const todayPv = Number(data.today && data.today.pageviews) || 0;
+  const yestV = Number(data.yesterday && data.yesterday.visitors) || 0;
+  const yestPv = Number(data.yesterday && data.yesterday.pageviews) || 0;
+  const d7V = Number(data.last7Days && data.last7Days.visitors) || 0;
+  const d7Pv = Number(data.last7Days && data.last7Days.pageviews) || 0;
+  const d30V = Number(data.last30Days && data.last30Days.visitors) || 0;
+
+  if (todayVisitorsEl) todayVisitorsEl.textContent = todayV.toLocaleString("pt-BR");
+  if (todayViewsEl) todayViewsEl.textContent = `${todayPv.toLocaleString("pt-BR")} ${todayPv === 1 ? "visualização hoje" : "visualizações hoje"}`;
+  if (yestVisitorsEl) yestVisitorsEl.textContent = yestV.toLocaleString("pt-BR");
+  if (yestViewsEl) yestViewsEl.textContent = `${yestPv.toLocaleString("pt-BR")} ${yestPv === 1 ? "visualização" : "visualizações"}`;
+  if (d7VisitorsEl) d7VisitorsEl.textContent = d7V.toLocaleString("pt-BR");
+  if (d7ViewsEl) d7ViewsEl.textContent = `${d7Pv.toLocaleString("pt-BR")} ${d7Pv === 1 ? "visualização" : "visualizações"}`;
+  if (d30VisitorsEl) d30VisitorsEl.textContent = d30V.toLocaleString("pt-BR");
+
+  if (todayDeltaEl) {
+    if (yestV === 0 && todayV > 0) {
+      todayDeltaEl.className = "text-[11px] font-heading font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800";
+      todayDeltaEl.textContent = "Em alta";
+    } else if (todayV > yestV) {
+      const diff = todayV - yestV;
+      todayDeltaEl.className = "text-[11px] font-heading font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800";
+      todayDeltaEl.textContent = `+${diff} vs ontem`;
+    } else if (todayV === yestV) {
+      todayDeltaEl.className = "text-[11px] font-heading font-bold px-2 py-0.5 rounded-full bg-slate-100 text-slate-700";
+      todayDeltaEl.textContent = "Igual a ontem";
+    } else {
+      todayDeltaEl.className = "text-[11px] font-heading font-bold px-2 py-0.5 rounded-full bg-blue-50 text-[#2B6EB5]";
+      todayDeltaEl.textContent = "Dia em andamento";
+    }
+  }
+
+  if (devicesEl && data.devices7d) {
+    const mob = Number(data.devices7d.mobile) || 0;
+    const desk = Number(data.devices7d.desktop) || 0;
+    devicesEl.textContent = `7 dias: ${mob} celular • ${desk} PC`;
+  }
+
+  if (data.updatedAt) {
+    const dt = new Date(data.updatedAt);
+    const timeStr = isNaN(dt.getTime())
+      ? ""
+      : dt.toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" });
+    updatedLabel.textContent = `${loading ? "Atualizando..." : `Atualizado às ${timeStr}`} (horário de Brasília)`;
+  }
+
+  // Renderização das barras (Últimos 7 dias ou Hoje por hora)
+  const rawSeries =
+    chartMode === "hours"
+      ? (Array.isArray(data.today && data.today.hourly) ? data.today.hourly : [])
+      : (Array.isArray(data.dailySeries) ? data.dailySeries.slice(-7) : []);
+
+  if (rawSeries.length === 0) {
+    chartEl.innerHTML = `<p class="text-xs text-slate-500 py-3">Ainda não há registros detalhados para o período selecionado.</p>`;
+    return;
+  }
+
+  const maxVisitors = Math.max(1, ...rawSeries.map((r) => Number(r.visitors || 0)));
+  const barsHTML = rawSeries
+    .map((item) => {
+      const v = Number(item.visitors || 0);
+      const pv = Number(item.pageviews || 0);
+      const pct = Math.max(v > 0 ? 12 : 4, Math.round((v / maxVisitors) * 100));
+      let label = item.hour || "";
+      if (!label && item.date) {
+        const parts = String(item.date).split("-");
+        label = parts.length === 3 ? `${parts[2]}/${parts[1]}` : item.date;
+      }
+      const isTodayBar = chartMode === "days" && item.date && data.today && item.date === data.today.date;
+      return `
+        <div class="flex-1 min-w-[26px] flex flex-col items-center gap-1 group" title="${label}: ${v} pessoas (${pv} visualizações)">
+          <span class="text-[11px] font-heading font-bold ${v > 0 ? "text-slate-800" : "text-slate-400"}">${v}</span>
+          <div class="w-full h-20 flex items-end justify-center px-0.5">
+            <div style="height: ${pct}%"
+              class="w-full max-w-[34px] rounded-t-lg transition-all ${
+                isTodayBar
+                  ? "bg-[#C84B00]"
+                  : v > 0
+                  ? "bg-[#2B6EB5]/80 group-hover:bg-[#2B6EB5]"
+                  : "bg-slate-200"
+              }"></div>
+          </div>
+          <span class="text-[10px] font-semibold ${isTodayBar ? "text-[#C84B00] font-bold" : "text-slate-500"}">${label}</span>
+        </div>
+      `;
+    })
+    .join("");
+
+  chartEl.innerHTML = `
+    <div class="flex items-center justify-between gap-2 mb-3">
+      <p class="text-xs font-heading font-bold text-slate-700">
+        ${chartMode === "hours" ? "Movimentação de hoje por horário (pessoas/hora)" : "Pessoas por dia nos últimos 7 dias"}
+      </p>
+      <span class="text-[11px] text-slate-500">${chartMode === "days" ? "Laranja = hoje" : "Fuso: Brasília"}</span>
+    </div>
+    <div class="flex items-end gap-1.5 sm:gap-2 overflow-x-auto pb-1">
+      ${barsHTML}
+    </div>
+  `;
 }
 
 function renderAdminSizesCheckboxes(categoryVal, selectedSizesArr) {

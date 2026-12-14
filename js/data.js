@@ -18,6 +18,8 @@ const STORE_CONFIG = {
   hours: "Seg a Sex: 08h às 18h | Sáb: 08h às 13h",
   maxInstallments: 10,
   pixDiscountPercent: 5,
+  // Agrupar itens com o mesmo CÓD. em um único card com escolha de cor? (false = cada item aparece separado)
+  groupColorVariants: false,
   adminPassword: "210845",
   siteUrl: "https://happykidssfs.com.br",
   cloudRepoApiUrl: "https://api.github.com/repos/felipesfs7/happy-kids-moda-infantil/contents/db/catalog-state.json",
