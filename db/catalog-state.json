@@ -1,11 +1,10 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-15T12:34:16.251Z",
+  "updatedAt": "2026-12-15T13:58:19.117Z",
   "soldOutIds": [
     "hk-custom-881125",
     "hk-custom-640034",
     "hk-custom-632299",
-    "hk-custom-959851",
     "hk-custom-433464",
     "hk-custom-638514",
     "hk-custom-023451",
@@ -10153,11 +10152,13 @@
       "category": "Conjuntos",
       "brand": "Alakazoo",
       "season": "Verão",
-      "ageGroup": "1-a-3",
-      "ageLabel": "Tam. 3",
-      "sizes": [],
+      "ageGroup": "4-a-10",
+      "ageLabel": "Tam. 8",
+      "sizes": [
+        "8"
+      ],
       "registeredSizes": [
-        "3"
+        "8"
       ],
       "badge": "Novo",
       "featured": true,
