@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-17T17:27:05.236Z",
+  "updatedAt": "2026-12-17T17:28:01.245Z",
   "soldOutIds": [
     "hk-custom-881125",
     "hk-custom-640034",
@@ -116,6 +116,40 @@
     }
   },
   "customProducts": [
+    {
+      "id": "hk-custom-481244",
+      "sku": "CÓD. P 18207",
+      "name": "VESTIDO EM MALHA TRABALHADA",
+      "color": null,
+      "price": 83.9,
+      "oldPrice": 119.9,
+      "onSale": true,
+      "gender": "Feminino",
+      "category": "Vestidos",
+      "brand": "DUZIZO",
+      "season": "Verão",
+      "ageGroup": "4-a-10",
+      "ageLabel": "Tam. 16",
+      "sizes": [
+        "16"
+      ],
+      "registeredSizes": [
+        "16"
+      ],
+      "badge": "Novo",
+      "featured": true,
+      "images": [
+        "https://raw.githubusercontent.com/felipesfs7/happy-kids-moda-infantil/main/assets/uploads/hk-1797528439362-126.jpg"
+      ],
+      "description": "Peça especial da coleção Happy Kids Moda Infantil, unindo conforto, liberdade de movimento e muito estilo.",
+      "fabric": "Tecido selecionado de toque macio e alta durabilidade.",
+      "washing": [
+        "Lavar com cores similares e sabão neutro",
+        "Não utilizar alvejantes com cloro",
+        "Secar à sombra"
+      ],
+      "createdAt": "2026-12-17"
+    },
     {
       "id": "hk-custom-425235",
       "sku": "CÓD. P 15939",
