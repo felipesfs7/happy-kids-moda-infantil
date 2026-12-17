@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-17T17:50:21.670Z",
+  "updatedAt": "2026-12-17T17:56:34.203Z",
   "soldOutIds": [
     "hk-custom-881125",
     "hk-custom-640034",
@@ -116,6 +116,40 @@
     }
   },
   "customProducts": [
+    {
+      "id": "hk-custom-194202",
+      "sku": "CÓD. P 18833",
+      "name": "VESTIDO EM COTTON LEVE",
+      "color": null,
+      "price": 55.9,
+      "oldPrice": 79.9,
+      "onSale": true,
+      "gender": "Feminino",
+      "category": "Vestidos",
+      "brand": "ELIAN",
+      "season": "Verão",
+      "ageGroup": "4-a-10",
+      "ageLabel": "Tam. 16",
+      "sizes": [
+        "16"
+      ],
+      "registeredSizes": [
+        "16"
+      ],
+      "badge": "Novo",
+      "featured": true,
+      "images": [
+        "https://raw.githubusercontent.com/felipesfs7/happy-kids-moda-infantil/main/assets/uploads/hk-1797530160775-587.jpg"
+      ],
+      "description": "Peça especial da coleção Happy Kids Moda Infantil, unindo conforto, liberdade de movimento e muito estilo.",
+      "fabric": "Tecido selecionado de toque macio e alta durabilidade.",
+      "washing": [
+        "Lavar com cores similares e sabão neutro",
+        "Não utilizar alvejantes com cloro",
+        "Secar à sombra"
+      ],
+      "createdAt": "2026-12-17"
+    },
     {
       "id": "hk-custom-821670",
       "sku": "CÓD. P 20661",
