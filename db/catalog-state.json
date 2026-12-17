@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-17T23:08:26.799Z",
+  "updatedAt": "2026-12-17T23:09:32.108Z",
   "soldOutIds": [
     "hk-custom-881125",
     "hk-custom-640034",
@@ -116,6 +116,44 @@
     }
   },
   "customProducts": [
+    {
+      "id": "hk-custom-972107",
+      "sku": "CÓD. 162",
+      "name": "CONJUNTO BLUSA MEIA MALHA E SHORT SAIA MOLETINHO",
+      "color": "BRANCO",
+      "price": 79.9,
+      "oldPrice": null,
+      "onSale": false,
+      "gender": "Feminino",
+      "category": "Conjuntos",
+      "brand": "DUZIZO",
+      "season": "Verão",
+      "ageGroup": "1-a-3",
+      "ageLabel": "Tam. 1 ao 3",
+      "sizes": [
+        "1",
+        "2",
+        "3"
+      ],
+      "registeredSizes": [
+        "1",
+        "2",
+        "3"
+      ],
+      "badge": "Novo",
+      "featured": true,
+      "images": [
+        "https://raw.githubusercontent.com/felipesfs7/happy-kids-moda-infantil/main/assets/uploads/hk-1797548920344-265.jpg"
+      ],
+      "description": "Peça especial da coleção Happy Kids Moda Infantil, unindo conforto, liberdade de movimento e muito estilo.",
+      "fabric": "Tecido selecionado de toque macio e alta durabilidade.",
+      "washing": [
+        "Lavar com cores similares e sabão neutro",
+        "Não utilizar alvejantes com cloro",
+        "Secar à sombra"
+      ],
+      "createdAt": "2026-12-17"
+    },
     {
       "id": "hk-custom-906797",
       "sku": "CÓD. 162",
