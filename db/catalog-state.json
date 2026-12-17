@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-17T23:15:00.695Z",
+  "updatedAt": "2026-12-17T23:16:32.359Z",
   "soldOutIds": [
     "hk-custom-881125",
     "hk-custom-640034",
@@ -116,6 +116,44 @@
     }
   },
   "customProducts": [
+    {
+      "id": "hk-custom-392357",
+      "sku": "CÓD. 164",
+      "name": "CONJUNTO BLUSA EM COTTON E SHORT SAIA MALHA JACQUARD",
+      "color": null,
+      "price": 92.9,
+      "oldPrice": null,
+      "onSale": false,
+      "gender": "Feminino",
+      "category": "Conjuntos",
+      "brand": "DUZIZO",
+      "season": "Verão",
+      "ageGroup": "1-a-3",
+      "ageLabel": "Tam. 1 ao 3",
+      "sizes": [
+        "1",
+        "2",
+        "3"
+      ],
+      "registeredSizes": [
+        "1",
+        "2",
+        "3"
+      ],
+      "badge": "Novo",
+      "featured": true,
+      "images": [
+        "https://raw.githubusercontent.com/felipesfs7/happy-kids-moda-infantil/main/assets/uploads/hk-1797549326245-775.jpg"
+      ],
+      "description": "Peça especial da coleção Happy Kids Moda Infantil, unindo conforto, liberdade de movimento e muito estilo.",
+      "fabric": "Tecido selecionado de toque macio e alta durabilidade.",
+      "washing": [
+        "Lavar com cores similares e sabão neutro",
+        "Não utilizar alvejantes com cloro",
+        "Secar à sombra"
+      ],
+      "createdAt": "2026-12-17"
+    },
     {
       "id": "hk-custom-300693",
       "sku": "CÓD. 167",
