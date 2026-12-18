@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-18T21:57:23.741Z",
+  "updatedAt": "2026-12-18T21:59:11.609Z",
   "soldOutIds": [
     "hk-custom-881125",
     "hk-custom-640034",
@@ -117,6 +117,40 @@
     }
   },
   "customProducts": [
+    {
+      "id": "hk-custom-151609",
+      "sku": "CÓD. P 13949",
+      "name": "CONJUNTO CROPPED MEIA MALHA E SHORT MOLETINHO",
+      "color": null,
+      "price": 114.9,
+      "oldPrice": 164.9,
+      "onSale": true,
+      "gender": "Feminino",
+      "category": "Conjuntos",
+      "brand": "HAPPY KIDS",
+      "season": "Verão",
+      "ageGroup": "4-a-10",
+      "ageLabel": "Tam. 16",
+      "sizes": [
+        "16"
+      ],
+      "registeredSizes": [
+        "16"
+      ],
+      "badge": "Novo",
+      "featured": true,
+      "images": [
+        "https://raw.githubusercontent.com/felipesfs7/happy-kids-moda-infantil/main/assets/uploads/hk-1797631055770-744.jpg"
+      ],
+      "description": "Peça especial da coleção Happy Kids Moda Infantil, unindo conforto, liberdade de movimento e muito estilo.",
+      "fabric": "Tecido selecionado de toque macio e alta durabilidade.",
+      "washing": [
+        "Lavar com cores similares e sabão neutro",
+        "Não utilizar alvejantes com cloro",
+        "Secar à sombra"
+      ],
+      "createdAt": "2026-12-18"
+    },
     {
       "id": "hk-custom-043740",
       "sku": "CÓD. P 42955",
