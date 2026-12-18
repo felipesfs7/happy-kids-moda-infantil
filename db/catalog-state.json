@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-18T21:52:11.989Z",
+  "updatedAt": "2026-12-18T21:53:38.837Z",
   "soldOutIds": [
     "hk-custom-881125",
     "hk-custom-640034",
@@ -117,6 +117,40 @@
     }
   },
   "customProducts": [
+    {
+      "id": "hk-custom-818836",
+      "sku": "CÓD. P 17064",
+      "name": "BLUSA DE MALHA CANELADA",
+      "color": null,
+      "price": 27.9,
+      "oldPrice": 39.9,
+      "onSale": true,
+      "gender": "Feminino",
+      "category": "Blusas",
+      "brand": "ELIAN",
+      "season": "Verão",
+      "ageGroup": "4-a-10",
+      "ageLabel": "Tam. 16",
+      "sizes": [
+        "16"
+      ],
+      "registeredSizes": [
+        "16"
+      ],
+      "badge": "Novo",
+      "featured": true,
+      "images": [
+        "https://raw.githubusercontent.com/felipesfs7/happy-kids-moda-infantil/main/assets/uploads/hk-1797630754272-587.jpg"
+      ],
+      "description": "Peça especial da coleção Happy Kids Moda Infantil, unindo conforto, liberdade de movimento e muito estilo.",
+      "fabric": "Tecido selecionado de toque macio e alta durabilidade.",
+      "washing": [
+        "Lavar com cores similares e sabão neutro",
+        "Não utilizar alvejantes com cloro",
+        "Secar à sombra"
+      ],
+      "createdAt": "2026-12-18"
+    },
     {
       "id": "hk-custom-731988",
       "sku": "CÓD. P 16413",
