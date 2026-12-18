@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-18T21:53:38.837Z",
+  "updatedAt": "2026-12-18T21:54:55.098Z",
   "soldOutIds": [
     "hk-custom-881125",
     "hk-custom-640034",
@@ -117,6 +117,40 @@
     }
   },
   "customProducts": [
+    {
+      "id": "hk-custom-895097",
+      "sku": "CÓD. P 16322",
+      "name": "SHORT TACTEL SUBLIMADO",
+      "color": null,
+      "price": 29.9,
+      "oldPrice": 42.9,
+      "onSale": true,
+      "gender": "Feminino",
+      "category": "Shorts",
+      "brand": "DUZIZO",
+      "season": "Verão",
+      "ageGroup": "4-a-10",
+      "ageLabel": "Tam. 16",
+      "sizes": [
+        "16"
+      ],
+      "registeredSizes": [
+        "16"
+      ],
+      "badge": "Novo",
+      "featured": true,
+      "images": [
+        "https://raw.githubusercontent.com/felipesfs7/happy-kids-moda-infantil/main/assets/uploads/hk-1797630828959-960.jpg"
+      ],
+      "description": "Peça especial da coleção Happy Kids Moda Infantil, unindo conforto, liberdade de movimento e muito estilo.",
+      "fabric": "Tecido selecionado de toque macio e alta durabilidade.",
+      "washing": [
+        "Lavar com cores similares e sabão neutro",
+        "Não utilizar alvejantes com cloro",
+        "Secar à sombra"
+      ],
+      "createdAt": "2026-12-18"
+    },
     {
       "id": "hk-custom-818836",
       "sku": "CÓD. P 17064",
