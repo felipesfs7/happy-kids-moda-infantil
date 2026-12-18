@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-18T21:56:06.468Z",
+  "updatedAt": "2026-12-18T21:57:23.741Z",
   "soldOutIds": [
     "hk-custom-881125",
     "hk-custom-640034",
@@ -117,6 +117,40 @@
     }
   },
   "customProducts": [
+    {
+      "id": "hk-custom-043740",
+      "sku": "CÓD. P 42955",
+      "name": "CONJUNTO CROPPED E BERMUDA EM TECIDO COM LUREX",
+      "color": null,
+      "price": 111.9,
+      "oldPrice": 159.9,
+      "onSale": true,
+      "gender": "Feminino",
+      "category": "Conjuntos",
+      "brand": "Alakazoo",
+      "season": "Verão",
+      "ageGroup": "4-a-10",
+      "ageLabel": "Tam. 16",
+      "sizes": [
+        "16"
+      ],
+      "registeredSizes": [
+        "16"
+      ],
+      "badge": "Novo",
+      "featured": true,
+      "images": [
+        "https://raw.githubusercontent.com/felipesfs7/happy-kids-moda-infantil/main/assets/uploads/hk-1797630977267-290.jpg"
+      ],
+      "description": "Peça especial da coleção Happy Kids Moda Infantil, unindo conforto, liberdade de movimento e muito estilo.",
+      "fabric": "Tecido selecionado de toque macio e alta durabilidade.",
+      "washing": [
+        "Lavar com cores similares e sabão neutro",
+        "Não utilizar alvejantes com cloro",
+        "Secar à sombra"
+      ],
+      "createdAt": "2026-12-18"
+    },
     {
       "id": "hk-custom-966467",
       "sku": "CÓD. P 17078",
