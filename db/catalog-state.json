@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-21T17:25:13.271Z",
+  "updatedAt": "2026-12-21T17:26:26.715Z",
   "soldOutIds": [
     "hk-custom-881125",
     "hk-custom-640034",
@@ -122,6 +122,44 @@
     }
   },
   "customProducts": [
+    {
+      "id": "hk-custom-986713",
+      "sku": "CÓD. 168",
+      "name": "CONJUNTO CAMISETA GOLA PORTUGUESA MEIA MALHA E BERMUDA MOLETINHO",
+      "color": "PRETO",
+      "price": 89.9,
+      "oldPrice": null,
+      "onSale": false,
+      "gender": "Masculino",
+      "category": "Conjuntos",
+      "brand": "DUZIZO",
+      "season": "Verão",
+      "ageGroup": "1-a-3",
+      "ageLabel": "Tam. 1 ao 3",
+      "sizes": [
+        "1",
+        "2",
+        "3"
+      ],
+      "registeredSizes": [
+        "1",
+        "2",
+        "3"
+      ],
+      "badge": "Novo",
+      "featured": true,
+      "images": [
+        "https://raw.githubusercontent.com/felipesfs7/happy-kids-moda-infantil/main/assets/uploads/hk-1797873924453-214.jpg"
+      ],
+      "description": "Peça especial da coleção Happy Kids Moda Infantil, unindo conforto, liberdade de movimento e muito estilo.",
+      "fabric": "Tecido selecionado de toque macio e alta durabilidade.",
+      "washing": [
+        "Lavar com cores similares e sabão neutro",
+        "Não utilizar alvejantes com cloro",
+        "Secar à sombra"
+      ],
+      "createdAt": "2026-12-21"
+    },
     {
       "id": "hk-custom-913268",
       "sku": "CÓD. 168",
