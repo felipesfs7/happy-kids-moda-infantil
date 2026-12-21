@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-21T17:32:02.819Z",
+  "updatedAt": "2026-12-21T17:34:16.182Z",
   "soldOutIds": [
     "hk-custom-881125",
     "hk-custom-640034",
@@ -122,6 +122,46 @@
     }
   },
   "customProducts": [
+    {
+      "id": "hk-custom-456179",
+      "sku": "CÓD. 175",
+      "name": "VESTIDO MALHA NIKO",
+      "color": null,
+      "price": 82.9,
+      "oldPrice": null,
+      "onSale": false,
+      "gender": "Feminino",
+      "category": "Vestidos",
+      "brand": "DUZIZO",
+      "season": "Verão",
+      "ageGroup": "4-a-10",
+      "ageLabel": "Tam. 4 ao 10",
+      "sizes": [
+        "4",
+        "6",
+        "8",
+        "10"
+      ],
+      "registeredSizes": [
+        "4",
+        "6",
+        "8",
+        "10"
+      ],
+      "badge": "Novo",
+      "featured": true,
+      "images": [
+        "https://raw.githubusercontent.com/felipesfs7/happy-kids-moda-infantil/main/assets/uploads/hk-1797874329609-853.jpg"
+      ],
+      "description": "Peça especial da coleção Happy Kids Moda Infantil, unindo conforto, liberdade de movimento e muito estilo.",
+      "fabric": "Tecido selecionado de toque macio e alta durabilidade.",
+      "washing": [
+        "Lavar com cores similares e sabão neutro",
+        "Não utilizar alvejantes com cloro",
+        "Secar à sombra"
+      ],
+      "createdAt": "2026-12-21"
+    },
     {
       "id": "hk-custom-322817",
       "sku": "CÓD. 175",
