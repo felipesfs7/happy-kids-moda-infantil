@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-23T17:41:01.804Z",
+  "updatedAt": "2026-12-23T17:41:49.697Z",
   "soldOutIds": [
     "hk-custom-881125",
     "hk-custom-640034",
@@ -125,6 +125,40 @@
     }
   },
   "customProducts": [
+    {
+      "id": "hk-custom-709696",
+      "sku": "CÓD. 272",
+      "name": "CAMISETA MEIA MALHA",
+      "color": "CINZA",
+      "price": 32.9,
+      "oldPrice": null,
+      "onSale": false,
+      "gender": "Masculino",
+      "category": "Camisetas",
+      "brand": "BICHO BAGUNÇA",
+      "season": "Inverno",
+      "ageGroup": "1-a-3",
+      "ageLabel": "Tam. 2",
+      "sizes": [
+        "2"
+      ],
+      "registeredSizes": [
+        "2"
+      ],
+      "badge": "Novo",
+      "featured": true,
+      "images": [
+        "https://raw.githubusercontent.com/felipesfs7/happy-kids-moda-infantil/main/assets/uploads/hk-1798047706803-412.jpg"
+      ],
+      "description": "Peça especial da coleção Happy Kids Moda Infantil, unindo conforto, liberdade de movimento e muito estilo.",
+      "fabric": "Tecido selecionado de toque macio e alta durabilidade.",
+      "washing": [
+        "Lavar com cores similares e sabão neutro",
+        "Não utilizar alvejantes com cloro",
+        "Secar à sombra"
+      ],
+      "createdAt": "2026-12-23"
+    },
     {
       "id": "hk-custom-661801",
       "sku": "CÓD. 272",
