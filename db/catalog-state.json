@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-23T17:53:32.724Z",
+  "updatedAt": "2026-12-23T17:53:52.345Z",
   "soldOutIds": [
     "hk-custom-881125",
     "hk-custom-640034",
@@ -6605,8 +6605,7 @@
       "sizes": [
         "P",
         "M",
-        "G",
-        "18"
+        "G"
       ],
       "registeredSizes": [
         "P",
