@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-23T17:57:45.089Z",
+  "updatedAt": "2026-12-23T17:59:42.000Z",
   "soldOutIds": [
     "hk-custom-881125",
     "hk-custom-640034",
@@ -1682,7 +1682,6 @@
       "ageGroup": "4-a-10",
       "ageLabel": "Tam. 4 ao 8",
       "sizes": [
-        "4",
         "6",
         "8"
       ],
