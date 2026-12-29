@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-29T16:57:34.944Z",
+  "updatedAt": "2026-12-29T16:59:32.950Z",
   "soldOutIds": [
     "hk-custom-881125",
     "hk-custom-640034",
@@ -138,6 +138,40 @@
     }
   },
   "customProducts": [
+    {
+      "id": "hk-custom-572949",
+      "sku": "CÓD. 158",
+      "name": "VESTIDO E TAPA FRALDA EM RIBANA ESTAMPADA",
+      "color": "AZUL",
+      "price": 69.9,
+      "oldPrice": null,
+      "onSale": false,
+      "gender": "Feminino",
+      "category": "Vestidos",
+      "brand": "DUZIZO",
+      "season": "Verão",
+      "ageGroup": "bebe",
+      "ageLabel": "Tam. M",
+      "sizes": [
+        "M"
+      ],
+      "registeredSizes": [
+        "M"
+      ],
+      "badge": "Novo",
+      "featured": true,
+      "images": [
+        "https://raw.githubusercontent.com/felipesfs7/happy-kids-moda-infantil/main/assets/uploads/hk-1798563516854-780.jpg"
+      ],
+      "description": "Peça especial da coleção Happy Kids Moda Infantil, unindo conforto, liberdade de movimento e muito estilo.",
+      "fabric": "Tecido selecionado de toque macio e alta durabilidade.",
+      "washing": [
+        "Lavar com cores similares e sabão neutro",
+        "Não utilizar alvejantes com cloro",
+        "Secar à sombra"
+      ],
+      "createdAt": "2026-12-29"
+    },
     {
       "id": "hk-custom-454942",
       "sku": "CÓD. 156",
