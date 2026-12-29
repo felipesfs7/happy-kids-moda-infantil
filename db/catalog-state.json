@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-29T17:23:19.925Z",
+  "updatedAt": "2026-12-29T17:25:49.201Z",
   "soldOutIds": [
     "hk-custom-881125",
     "hk-custom-640034",
@@ -138,6 +138,40 @@
     }
   },
   "customProducts": [
+    {
+      "id": "hk-custom-149200",
+      "sku": "CÓD. 177",
+      "name": "CONJUNTO BLUSA E SAIA MIDI EM RIBANA CANELADA",
+      "color": "AZUL",
+      "price": 114.9,
+      "oldPrice": null,
+      "onSale": false,
+      "gender": "Feminino",
+      "category": "Conjuntos",
+      "brand": "DUZIZO",
+      "season": "Verão",
+      "ageGroup": "4-a-10",
+      "ageLabel": "Tam. 8",
+      "sizes": [
+        "8"
+      ],
+      "registeredSizes": [
+        "8"
+      ],
+      "badge": "Novo",
+      "featured": true,
+      "images": [
+        "https://raw.githubusercontent.com/felipesfs7/happy-kids-moda-infantil/main/assets/uploads/hk-1798565014053-162.jpg"
+      ],
+      "description": "Peça especial da coleção Happy Kids Moda Infantil, unindo conforto, liberdade de movimento e muito estilo.",
+      "fabric": "Tecido selecionado de toque macio e alta durabilidade.",
+      "washing": [
+        "Lavar com cores similares e sabão neutro",
+        "Não utilizar alvejantes com cloro",
+        "Secar à sombra"
+      ],
+      "createdAt": "2026-12-29"
+    },
     {
       "id": "hk-custom-999925",
       "sku": "CÓD. 176",
