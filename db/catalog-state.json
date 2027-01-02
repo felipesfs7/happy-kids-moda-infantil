@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updatedAt": "2027-01-02T12:46:26.249Z",
+  "updatedAt": "2027-01-02T12:47:42.355Z",
   "soldOutIds": [
     "hk-custom-881125",
     "hk-custom-640034",
@@ -140,6 +140,40 @@
     }
   },
   "customProducts": [
+    {
+      "id": "hk-custom-062353",
+      "sku": "CÓD. A19415",
+      "name": "CALÇA DE MOLETOM",
+      "color": "PRETA",
+      "price": 46.9,
+      "oldPrice": null,
+      "onSale": false,
+      "gender": "Masculino",
+      "category": "Calças",
+      "brand": "BICHO BAGUNÇA",
+      "season": "Inverno",
+      "ageGroup": "1-a-3",
+      "ageLabel": "Tam. 1",
+      "sizes": [
+        "1"
+      ],
+      "registeredSizes": [
+        "1"
+      ],
+      "badge": "Novo",
+      "featured": false,
+      "images": [
+        "https://raw.githubusercontent.com/felipesfs7/happy-kids-moda-infantil/main/assets/uploads/hk-1798894006020-230.jpg"
+      ],
+      "description": "Peça especial da coleção Happy Kids Moda Infantil, unindo conforto, liberdade de movimento e muito estilo.",
+      "fabric": "Tecido selecionado de toque macio e alta durabilidade.",
+      "washing": [
+        "Lavar com cores similares e sabão neutro",
+        "Não utilizar alvejantes com cloro",
+        "Secar à sombra"
+      ],
+      "createdAt": "2027-01-02"
+    },
     {
       "id": "hk-custom-986248",
       "sku": "CÓD. A19414",
